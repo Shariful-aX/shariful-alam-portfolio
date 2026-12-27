@@ -515,6 +515,16 @@ html:not(.is-interactive) .marquee-track { animation: none; }
 .dialog-close:hover { border-color: rgb(var(--accent)); color: rgb(var(--accent)); }
 .project-dialog-body { padding: 1.25rem 1.5rem 1rem; }
 .project-dialog-description { margin-bottom: 1.25rem; color: rgb(var(--muted)); font: 400 1rem/1.75 "Inter", sans-serif; }
+.project-dialog-description p + p { margin-top: 1rem; }
+.gallery-caption { display: block; margin-top: .35rem; }
+.project-documentation { margin: 1rem 0 .5rem; padding-top: 1.25rem; border-top: 1px solid rgb(var(--border)); }
+.project-documentation h3 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; }
+.project-documentation a { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.project-documentation img { width: min(12rem, 100%); height: auto; border-radius: .35rem; }
+.project-documentation a > span { flex: 1 1 16rem; display: grid; justify-items: start; gap: .35rem; }
+.project-documentation strong + span { font-size: .9rem; color: rgb(var(--muted)); }
+.poster-button { margin-top: .5rem; padding: .7rem 1rem; border-radius: .35rem; color: rgb(var(--accent)); border: 1px solid currentColor; font-weight: 600; }
+.project-documentation a:is(:hover, :focus-visible) .poster-button { background: rgb(var(--accent)); color: rgb(var(--background)); }
 .project-gallery figure { margin: 0; }
 .gallery-stage { position: relative; display: block; width: 100%; aspect-ratio: 1095 / 576; overflow: hidden; border-radius: .35rem; background: #fff; cursor: zoom-in; }
 .gallery-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }

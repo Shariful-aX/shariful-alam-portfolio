@@ -331,6 +331,86 @@ const windGallery = [
   }
 ];
 
+const headbandGallery = [
+  {
+    src: "images/headband/prototype.png",
+    thumbnail: "images/headband/prototype-thumb.webp",
+    alt: "Orange dual-sensor module and yellow rear battery enclosure mounted on a black adjustable headband",
+    "title": "Completed Headband Prototype",
+    caption: "The front module houses both distance sensors. Wiring along the straps connects the sensors and vibration motors to the rear electronics enclosure."
+  },
+  {
+    src: "images/headband/components.png",
+    thumbnail: "images/headband/components-thumb.webp",
+    alt: "Labeled headband showing the calibration button, motor housings, two sensors and angle knob",
+    "title": "Final Prototype and System Components"
+  },
+  {
+    src: "images/headband/evolution.png",
+    thumbnail: "images/headband/evolution-thumb.webp",
+    alt: "Three CAD iterations from a rotating knob to a spring mechanism with a reinforced oval grip",
+    "title": "Front Sensor Module Design Evolution",
+    caption: "After 3D printing and assembly tests, we added a spring-based adjustment mechanism, strengthened the knob connection and extended the enclosure to keep the forward sensor’s field of view clear."
+  },
+  {
+    src: "images/headband/exploded.png",
+    thumbnail: "images/headband/exploded-thumb.webp",
+    alt: "Exploded and assembled CAD views of the fixed upper housing and rotating lower pod",
+    "title": "Front Sensor Module and Exploded Assembly",
+    caption: "The dial rotates the lower sensor pod while the upper sensor stays fixed and points forward."
+  },
+  {
+    src: "images/headband/knob.png",
+    thumbnail: "images/headband/knob-thumb.webp",
+    alt: "Broken printed pins, redesigned rim and groove, and finished adjustment knob",
+    "title": "Sensor Angle Adjustment Knob Revisions",
+    caption: "After both pins broke, we replaced them with a matching rim and groove. The printed mechanism held all five angle settings."
+  },
+  {
+    src: "images/headband/front-drawing.png",
+    thumbnail: "images/headband/front-drawing-thumb.webp",
+    alt: "Front assembly drawing showing a 20° to 60° adjustment range in 10° steps",
+    "title": "Dimensioned Drawing of Front Sensor Assembly"
+  },
+  {
+    src: "images/headband/battery.png",
+    thumbnail: "images/headband/battery-thumb.webp",
+    alt: "Loose first print, revised cradle with guide lips and finished sliding lock",
+    "title": "Rear Electronics Enclosure and Battery Lock",
+    caption: "After measuring the battery holder, we narrowed the cradle from 68.0 to 65.2 mm for a tighter fit and reinforced the sliding lock."
+  },
+  {
+    src: "images/headband/rear-drawing.png",
+    thumbnail: "images/headband/rear-drawing-thumb.webp",
+    alt: "Rear enclosure drawing showing the 70.50 × 65.20 mm battery cavity",
+    "title": "Dimensioned Drawing of Rear Electronics Assembly"
+  },
+  {
+    src: "images/headband/wiring.webp",
+    thumbnail: "images/headband/wiring-thumb.webp",
+    alt: "Arduino Nano ESP32 wiring to two ToF sensors, calibration button, three motor drivers and buzzer",
+    "title": "Electrical System and Wiring Diagram"
+  },
+  {
+    src: "images/headband/logic.webp",
+    thumbnail: "images/headband/logic-thumb.webp",
+    alt: "An 8 × 8 grid maps left, center and right obstacles to three motors. Drop-offs override directional alerts with two pulses and two beeps.",
+    "title": "Obstacle Detection and Feedback Logic"
+  },
+  {
+    src: "images/headband/testing.webp",
+    thumbnail: "images/headband/testing-thumb.webp",
+    alt: "A tester wearing the headband at measured distances from a hallway wall and a stair landing",
+    "title": "Prototype Testing and Verification"
+  },
+  {
+    src: "images/headband/results.webp",
+    thumbnail: "images/headband/results-thumb.webp",
+    alt: "Ten forward distances, three obstacle directions and eight ground readings matched expectations. Looking up or facing multiple obstacles sometimes caused unexpected alerts.",
+    "title": "Experimental Results and Limitations"
+  }
+];
+
 const projects = [
   {
     number: "01",
@@ -345,6 +425,30 @@ const projects = [
   },
   {
     number: "02",
+    title: "Wearable Obstacle Detection & Feedback System",
+    eyebrow: "Senior Design · Assistive Technology",
+    description: "A headband for people with visual impairments that uses time-of-flight sensors to detect obstacles and potential drop-offs. Directional vibrations communicate the location and proximity of obstacles, while audible alerts warn of changes in ground level.",
+    subtitle: "Senior Design Project · New York Institute of Technology",
+    detail: [
+      "Developed a hands-free obstacle detection system for people with visual impairments. The device is designed to supplement traditional mobility aids by providing warnings about obstacles ahead and potential drop-offs through vibration and sound.",
+      "The system uses two time-of-flight (ToF) distance sensors connected to an Arduino Nano ESP32 microcontroller. The forward-facing sensor divides its field of view into 64 detection zones, which are grouped into left, center and right regions. Three vibration motors mounted on the headband indicate the direction of an obstacle. The vibration changes from intermittent to continuous as the wearer moves closer to it.",
+      "A second sensor faces downward to detect changes in ground level. Its mounting angle can be adjusted from 20° to 60° in five positions to accommodate different user heights. A calibration button establishes the normal distance to the ground, allowing the system to identify potential drop-offs and alert the wearer through vibration and sound.",
+      "The mechanical design includes a custom adjustable sensor mount, a rear electronics enclosure, a removable battery holder with a sliding lock, and individual vibration motor housings. Several 3D-printed prototypes were developed and tested to improve the adjustment mechanism, component fit, sensor clearance and ease of assembly.",
+      "The completed prototype was tested in a hallway and at a stair landing. It produced the expected responses across 21 controlled test conditions covering obstacle distance, direction and ground-level changes. Testing also revealed limitations related to head movement and multiple obstacles, identifying areas for further development."
+    ],
+    tags: ["SolidWorks CAD", "Onshape CAD", "Mechanical Design", "3D Printing", "Arduino C++", "Embedded Systems", "Sensor Integration", "Prototype Testing"],
+    image: "images/headband/prototype.png",
+    alt: headbandGallery[0].alt,
+    gallery: headbandGallery,
+    poster: {
+      pdf: "images/headband/senior-design-poster.pdf",
+      preview: "images/headband/poster-preview.jpg",
+      title: "Senior Design Project Poster",
+      credit: "New York Institute of Technology · Fall 2026"
+    }
+  },
+  {
+    number: "03",
     title: "Autonomous Multi-Mode Vehicle with IMU Guidance & Servo Ultrasonic Turret",
     eyebrow: "Mechatronics System Design",
     description: "A 3D-printed differential-drive vehicle using IMU guidance and a servo-mounted ultrasonic sensor to navigate indoors, avoid obstacles, and follow a person.",
@@ -355,7 +459,8 @@ const projects = [
     gallery: vehicleGallery
   },
   {
-    number: "03",
+    number: "04",
+    diagram: true,
     title: "Turboprop Engine Thermodynamic Cycle & Flight Envelope Analysis",
     eyebrow: "Aerospace Propulsion",
     description: "A MATLAB-based turboprop engine model linking thermodynamic cycle analysis with the flight envelope to map thrust, power, fuel consumption, and efficiency across flight speed and altitude.",
@@ -366,7 +471,7 @@ const projects = [
     gallery: turbopropGallery
   },
   {
-    number: "04",
+    number: "05",
     title: "Machined Aluminum C-Clamp & Machine Shop Manufacturing",
     eyebrow: "Manufacturing & Prototyping",
     description: "A functional aluminum C-clamp fabricated from raw stock through manual milling, drilling, tapping, lathe threading, assembly, and dimensional inspection, with exposure to the CNC manufacturing workflow.",
@@ -377,7 +482,8 @@ const projects = [
     gallery: clampGallery
   },
   {
-    number: "05",
+    number: "06",
+    diagram: true,
     title: "Half-Car Suspension Dynamics Modeling & Ride Comfort Optimization",
     eyebrow: "Systems Dynamics",
     description: "A half-car suspension model studying wheel motion, chassis bounce, and pitch over a road bump, with stiffness and damping tuned to improve ride comfort.",
@@ -388,7 +494,7 @@ const projects = [
     gallery: suspensionGallery
   },
   {
-    number: "06",
+    number: "07",
     title: "Optical Whispering Gallery Mode (WGM) Wall Shear Stress Sensor",
     eyebrow: "UREP Research",
     description: "An existing optical wall shear stress sensor redesigned to reduce membrane stiffness and increase deformation, addressing limited sensitivity in whispering gallery mode sensing.",
@@ -399,7 +505,7 @@ const projects = [
     gallery: wgmGallery
   },
   {
-    number: "07",
+    number: "08",
     title: "High-Efficiency Howe Truss Paper Bridge",
     eyebrow: "Structural Design & Testing",
     description: "A modified Howe truss built from rolled paper and glued joints, using force-distribution analysis and reinforced compression members to maximize load capacity relative to weight.",
@@ -410,7 +516,7 @@ const projects = [
     gallery: bridgeGallery
   },
   {
-    number: "08",
+    number: "09",
     title: "Comparative Material Selection for Wind Turbine Blades Using Ashby Methodology",
     eyebrow: "Materials Selection",
     description: "A comparative materials study using Ashby charts and Ansys GRANTA EduPack to balance blade weight, strength, fatigue resistance, environmental durability, and cost.",
@@ -421,7 +527,7 @@ const projects = [
     gallery: windGallery
   },
   {
-    number: "09",
+    number: "10",
     title: "Countershaft Machine Element Design & DE-Soderberg Fatigue Analysis",
     eyebrow: "Machine Element Design",
     description: "A complete stress and fatigue analysis of a multi-pulley countershaft assembly, determining the minimum shaft diameter for infinite life using the Distortion Energy Soderberg (DE-Soderberg) criterion.",
@@ -994,7 +1100,7 @@ function ProjectDialog({ project, onClose }) {
       }}
       onKeyDown={(event) => {
         if (event.key === "Tab") {
-          const controls = [...event.currentTarget.querySelectorAll("button:not([disabled])")].filter((button) => button.getClientRects().length);
+          const controls = [...event.currentTarget.querySelectorAll("button:not([disabled]), a[href]")].filter((button) => button.getClientRects().length);
           const first = controls[0];
           const last = controls[controls.length - 1];
           if (event.shiftKey && document.activeElement === first) {
@@ -1021,14 +1127,17 @@ function ProjectDialog({ project, onClose }) {
         <button ref={closeButtonRef} type="button" className="dialog-close" onClick={closeViewer} aria-label={expanded ? "Close enlarged image" : "Close project details"} autoFocus><span aria-hidden="true">×</span></button>
       </header>
       <div className="project-dialog-body">
-        <p id="project-dialog-description" className="project-dialog-description">{project.detail}</p>
+        <div id="project-dialog-description" className="project-dialog-description">
+          {project.subtitle && <p><em>{project.subtitle}</em></p>}
+          {[].concat(project.detail).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
         {gallery.length > 0 && <section className="project-gallery" aria-label="Project gallery">
           <figure>
             <button ref={imageButtonRef} type="button" className="gallery-stage" aria-label={expanded ? "Return to project gallery" : "Enlarge image"} onClick={() => { setExpanded(!expanded); closeButtonRef.current?.focus({ preventScroll: true }); }}>
               <img className={active.crop ? "gallery-photo-cropped" : undefined} key={`${active.src}-${playing}`} src={active.animated && !playing ? active.poster : active.src} alt={active.alt} />
               {!expanded && <span className="gallery-enlarge-hint">Enlarge ↗</span>}
             </button>
-            <figcaption aria-live="polite" aria-atomic="true"><span>{active.title}</span><span className="gallery-count">{activeIndex + 1} / {gallery.length}</span></figcaption>
+            <figcaption aria-live="polite" aria-atomic="true"><span>{active.title}{active.caption && <span className="gallery-caption">{active.caption}</span>}</span><span className="gallery-count">{activeIndex + 1} / {gallery.length}</span></figcaption>
           </figure>
           {gallery.length > 1 && <>
             <div className="gallery-controls">
@@ -1043,6 +1152,17 @@ function ProjectDialog({ project, onClose }) {
               </button>)}
             </div>
           </>}
+        </section>}
+        {project.poster && !expanded && <section className="project-documentation">
+          <h3>Project Documentation</h3>
+          <a href={project.poster.pdf} target="_blank" rel="noopener noreferrer">
+            <img src={project.poster.preview} width="576" height="432" alt="" />
+            <span>
+              <strong>{project.poster.title}</strong>
+              <span>{project.poster.credit}</span>
+              <span className="poster-button">View Full Poster ↗</span>
+            </span>
+          </a>
         </section>}
       </div>
     </dialog>,
@@ -1059,7 +1179,7 @@ function Projects() {
         {projects.filter((project) => !project.moreProject).map((project, index) => {
           return (
             <Reveal key={project.number} className="project-reveal" delay={(index % 2) * 70}>
-              <article className={`project-card${["03", "05"].includes(project.number) ? " project-card-diagram" : ""}`}>
+              <article className={`project-card${project.diagram ? " project-card-diagram" : ""}`}>
                 <div className="project-media">
                   <img src={project.image} srcSet={project.imageSet} sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw" decoding="async" alt={project.alt} loading="lazy" style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined} />
                   <span className="project-index">{project.number} / {String(projects.length).padStart(2, "0")}</span>
