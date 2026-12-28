@@ -428,9 +428,8 @@ const projects = [
     title: "Wearable Obstacle Detection & Feedback System",
     eyebrow: "Senior Design · Assistive Technology",
     description: "A headband for people with visual impairments that uses time-of-flight sensors to detect obstacles and potential drop-offs. Directional vibrations communicate the location and proximity of obstacles, while audible alerts warn of changes in ground level.",
-    subtitle: "Senior Design Project · New York Institute of Technology",
     detail: [
-      "Developed a hands-free obstacle detection system for people with visual impairments. The device is designed to supplement traditional mobility aids by providing warnings about obstacles ahead and potential drop-offs through vibration and sound.",
+      "Led a four-person team in the design, development, and testing of a hands-free obstacle detection system for people with visual impairments. The device is designed to supplement traditional mobility aids by providing directional vibration alerts for obstacles ahead and combined vibration and audible alerts for potential drop-offs.",
       "The system uses two time-of-flight (ToF) distance sensors connected to an Arduino Nano ESP32 microcontroller. The forward-facing sensor divides its field of view into 64 detection zones, which are grouped into left, center and right regions. Three vibration motors mounted on the headband indicate the direction of an obstacle. The vibration changes from intermittent to continuous as the wearer moves closer to it.",
       "A second sensor faces downward to detect changes in ground level. Its mounting angle can be adjusted from 20° to 60° in five positions to accommodate different user heights. A calibration button establishes the normal distance to the ground, allowing the system to identify potential drop-offs and alert the wearer through vibration and sound.",
       "The mechanical design includes a custom adjustable sensor mount, a rear electronics enclosure, a removable battery holder with a sliding lock, and individual vibration motor housings. Several 3D-printed prototypes were developed and tested to improve the adjustment mechanism, component fit, sensor clearance and ease of assembly.",
@@ -1128,7 +1127,6 @@ function ProjectDialog({ project, onClose }) {
       </header>
       <div className="project-dialog-body">
         <div id="project-dialog-description" className="project-dialog-description">
-          {project.subtitle && <p><em>{project.subtitle}</em></p>}
           {[].concat(project.detail).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         {gallery.length > 0 && <section className="project-gallery" aria-label="Project gallery">
