@@ -547,8 +547,8 @@ const stackRows = [
 const experiences = [
   { role: "Undergraduate Biomechanics Research Assistant", place: "Dr. Wei Zeng · NSF Research", date: "May 2026 — Present · Old Westbury, NY · On-Site", copy: "Conduct NSF-funded computational research on bone-screw implant fixation, investigating how trabecular porosity, cortical shells, and screw geometry influence pull-out mechanics. Develop bone geometries and finite element meshes using MATLAB, Blender, and HyperMesh, and configure implicit nonlinear contact analyses in Abaqus/Standard. Review biomechanics literature to inform modeling assumptions, mesh refinement, and interpretation of implant–bone interaction." },
   { role: "Undergraduate Research Assistant", place: "Dr. Tindaro Ioppolo · Undergraduate Research and Entrepreneurship Program (UREP)", date: "Sep 2025 — Apr 2026 · Old Westbury, NY · On-Site", copy: "Collaborated on the redesign of an optical wall shear stress sensor using whispering gallery mode resonance in PDMS microspheres. Addressed limited sensitivity by reducing membrane stiffness and improving deformation transfer through the sensing assembly. Combined SolidWorks modeling and structural simulation with microsphere fabrication and sensor assembly to prepare the revised design for future experimental validation." },
-  { role: "Peer Tutor", place: "NYIT Office of Academic Success and Enrichment", date: "Mar 2024 — Present · Old Westbury, NY · Hybrid", copy: "Support approximately 15 undergraduates in manufacturing, thermodynamics, CAD, MATLAB, physics, and circuits through two to three weekly tutoring sessions. Break down engineering concepts into manageable steps and guide students through problem-solving methods and software applications. Track individual progress and adapt session plans to recurring errors, helping students develop stronger understanding and more independent study habits." },
-  { role: "Mathematics Tutor", place: "NYIT Math Resource Center", date: "Oct 2025 — Present · Old Westbury, NY · On-Site", copy: "Provide mathematics tutoring from Precalculus through Differential Equations and Linear Algebra, supporting six students across two weekly sessions. Explain underlying concepts, work through representative problems, and help students connect mathematical methods with their coursework. Record attendance and progress after each session to identify areas that need reinforcement and guide subsequent support." }
+  { role: "Peer Tutor", place: "NYIT Office of Academic Success and Enrichment", date: "Mar 2024 — Dec 2026 · Old Westbury, NY · Hybrid", copy: "Supported approximately 15 undergraduates in manufacturing, thermodynamics, CAD, MATLAB, physics, and circuits across two to three tutoring sessions per week. Guided students through engineering problems step by step and helped them use engineering software for coursework. Tracked individual progress and adjusted sessions to address recurring difficulties." },
+  { role: "Mathematics Tutor", place: "NYIT Math Resource Center", date: "Oct 2025 — Dec 2026 · Old Westbury, NY · On-Site", copy: "Provided tutoring in precalculus, differential equations, and linear algebra to six students across two weekly sessions. Worked through examples with students and helped them apply the same methods to their coursework. Recorded attendance and progress after each session to identify topics to revisit." }
 ];
 
 function scrollTargetFor(element) {
@@ -1014,7 +1014,7 @@ function About() {
         <Reveal delay={80} className="about-copy">
           <h2 className="about-heading">Engineering at the intersection of <span className="text-accent">simulation, motion, and making.</span></h2>
           <div className="about-body">
-            <p>Mechanical engineering student at New York Institute of Technology with research and project experience in mechanical design, simulation, and prototyping. My work combines first-principles analysis and CAD with model development, fabrication, and testing.</p>
+            <p>I earned my B.S. in Mechanical Engineering with a minor in Mathematics from New York Institute of Technology in December 2026. My work combines first-principles analysis and CAD with model development, fabrication, and testing.</p>
             <p>My projects span implant biomechanics, vehicle dynamics, autonomous robotics, machine-element fatigue, optical sensing, materials selection, structural testing, and turboprop performance. I use SolidWorks, Inventor, MATLAB, Abaqus/CAE, HyperMesh, and Arduino C++ to investigate mechanical behavior and develop physical prototypes. Machine-shop work includes manual machining, dimensional inspection, and instructor-led exposure to CNC manufacturing.</p>
           </div>
         </Reveal>
@@ -1349,9 +1349,9 @@ function Experience() {
           <h3 className="mt-8 font-display text-3xl font-semibold tracking-[-.04em]">B.S. Mechanical Engineering</h3>
           <p className="mt-2 text-accent">Minor in Mathematics</p>
           <dl className="education-details">
-            <div><dt>Expected</dt><dd>December 2026</dd></div>
+            <div><dt>Graduated</dt><dd>December 2026</dd></div>
             <div><dt>CGPA</dt><dd>3.99 / 4.00</dd></div>
-            <div><dt>Honors</dt><dd>Presidential Honor List (7 of 7 semesters)</dd></div>
+            <div><dt>Honors</dt><dd>Presidential Honor List (8 of 8 semesters)</dd></div>
             <div><dt>Recognition</dt><dd>CoECS Dean's Recognition Scholarship (2024-2025 and 2026-2027) · T.K. Steele Scholarship</dd></div>
             <div><dt>Professional Organizations</dt><dd>American Society of Mechanical Engineers (ASME) · Society of Hispanic Professional Engineers (SHPE) · National Society of Black Engineers (NSBE)</dd></div>
           </dl>
