@@ -116,8 +116,7 @@ test("horizontal gestures, zooming, and nested scrolling remain native", () => {
 test("wheel input takes over from the visible position during an anchor jump", () => {
   const page = setup();
   page.click("#projects");
-  assert.equal(page.wheel({ deltaY: 200 }).defaultPrevented, false);
-  page.window.scrollTo(0, 200); page.settle();
+  page.wheel({ deltaY: 200 }); page.settle();
   assert.equal(page.window.scrollY, 200);
   assert.equal(page.sections.projects.focused, undefined);
 });
@@ -131,8 +130,8 @@ test("an open project dialog stops page easing and leaves wheel input native", (
   assert.equal(page.wheel().defaultPrevented, false);
   assert.equal(page.window.scrollY, 0);
   page.document.dialogOpen = false;
-  assert.equal(page.wheel().defaultPrevented, false);
-  assert.equal(page.frames.size, 0);
+  page.wheel(); page.settle();
+  assert.equal(page.window.scrollY, 200);
 });
 
 test("reduced motion uses immediate links and native wheel scrolling, including preference changes", () => {
@@ -148,13 +147,14 @@ test("reduced motion uses immediate links and native wheel scrolling, including 
   assert.equal(page.frames.size, 0);
 });
 
-test("section navigation survives changes in document height and cleans up on unmount", () => {
+test("wheel easing survives changes in document height and cleans up on unmount", () => {
   const page = setup();
-  page.click("#projects");
+  assert.ok(page.wheel({ deltaY: 900 }).defaultPrevented);
   page.root.scrollHeight = 1000;
   page.settle();
   assert.equal(page.window.scrollY, 200);
-  assert.equal(page.wheel({deltaY: -1, deltaMode: 1}).defaultPrevented, false);
+  page.wheel({ deltaY: -1, deltaMode: 1 }); page.settle();
+  assert.equal(page.window.scrollY, 184);
   page.click("#projects");
   page.cleanup();
   assert.equal(page.frames.size, 0);

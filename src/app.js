@@ -581,11 +581,77 @@ function SmoothScroll() {
   const paused = useContext(MotionContext);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let current = window.scrollY;
+    let target = current;
     let frame = null;
+    let destination = null;
+    let lastFrameTime = performance.now();
+
+    const limit = (value) => Math.min(Math.max(0, document.documentElement.scrollHeight - window.innerHeight), Math.max(0, value));
+
     const stop = () => {
       if (frame !== null) cancelAnimationFrame(frame);
       frame = null;
+      destination = null;
+      current = window.scrollY;
+      target = current;
     };
+
+    const finish = () => {
+      window.scrollTo(0, target);
+      current = target;
+      frame = null;
+      destination?.focus({ preventScroll: true });
+      destination = null;
+    };
+
+    const animate = (now) => {
+      const elapsed = Math.min(64, Math.max(1, now - lastFrameTime));
+      lastFrameTime = now;
+      target = destination ? scrollTargetFor(destination) : limit(target);
+      const distance = target - current;
+      const easing = 1 - Math.pow(1 - (destination ? .105 : .066), elapsed / (1000 / 60));
+      current += distance * easing;
+
+      if (Math.abs(distance) < .08) {
+        finish();
+        return;
+      }
+
+      window.scrollTo(0, current);
+      frame = requestAnimationFrame(animate);
+    };
+
+    const begin = () => {
+      if (frame === null) {
+        lastFrameTime = performance.now();
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    const onWheel = (event) => {
+      if (document.querySelector("dialog[open]") || event.defaultPrevented || (motion.matches || paused) || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        stop();
+        return;
+      }
+      // Leave nested scrolling surfaces in native control.
+      for (let node = event.target; node instanceof Element && node !== document.body; node = node.parentElement) {
+        if (node.scrollHeight > node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY)) {
+          stop();
+          return;
+        }
+      }
+      if (destination) stop();
+      event.preventDefault();
+      if (frame === null) {
+        current = window.scrollY;
+        target = current;
+      }
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      target = limit(target + event.deltaY * unit);
+      begin();
+    };
+
     const onAnchorClick = (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
       const anchor = event.target.closest('a[href^="#"]');
@@ -597,37 +663,50 @@ function SmoothScroll() {
       if (!element) return;
       event.preventDefault();
       stop();
+      destination = element;
+      current = window.scrollY;
+      target = scrollTargetFor(element);
       if (window.location.hash !== selector) window.history.pushState(null, "", selector);
-      const start = performance.now();
-      const y = window.scrollY;
-      const animate = (now) => {
-        const progress = paused || motion.matches ? 1 : Math.min(1, (now - start) / 440);
-        const target = scrollTargetFor(element);
-        window.scrollTo(0, y + (target - y) * (1 - (1 - progress) ** 3));
-        if (progress < 1) frame = requestAnimationFrame(animate);
-        else {
-          frame = null;
-          element.focus({ preventScroll: true });
-        }
-      };
-      animate(start);
+      if ((motion.matches || paused)) finish();
+      else begin();
     };
+
     const onKeyDown = (event) => {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab", "Escape"].includes(event.key)) stop();
     };
-    const interrupts = ["wheel", "pointerdown", "touchstart", "popstate", "hashchange", "portfolio:dialog-open"];
-    interrupts.forEach(type => window.addEventListener(type, stop, { passive: true }));
+
+    const syncNativeScroll = () => {
+      if (frame === null) {
+        current = window.scrollY;
+        target = current;
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", syncNativeScroll, { passive: true });
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("popstate", stop);
+    window.addEventListener("hashchange", stop);
+    window.addEventListener("portfolio:dialog-open", stop);
     motion.addEventListener("change", stop);
     document.addEventListener("click", onAnchorClick);
     return () => {
       stop();
-      interrupts.forEach(type => window.removeEventListener(type, stop));
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", syncNativeScroll);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("popstate", stop);
+      window.removeEventListener("hashchange", stop);
+      window.removeEventListener("portfolio:dialog-open", stop);
       motion.removeEventListener("change", stop);
       document.removeEventListener("click", onAnchorClick);
     };
   }, [paused]);
+
   return null;
 }
 
@@ -716,20 +795,92 @@ function Navbar() {
 }
 
 function Hero() {
+  const paused = useContext(MotionContext);
+  const phrases = [
+    "Mechanical Design",
+    "Nonlinear FEA",
+    "Thermal Systems",
+    "Flight & Propulsion",
+    "Vehicle Dynamics",
+    "Robotics & Controls",
+    "CAD to Fabrication"
+  ];
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [visible, setVisible] = useState(phrases[0]);
+  const [deleting, setDeleting] = useState(false);
+  const heroRef = useRef(null);
+  const backgroundRef = useRef(null);
+  const contentRef = useRef(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const background = backgroundRef.current;
+    const content = contentRef.current;
+    if (!hero || !background || !content) return;
+    if (paused) {
+      background.style.setProperty("--hero-scale", "1");
+      background.style.setProperty("--hero-shift", "0px");
+      content.style.setProperty("--hero-content-shift", "0px");
+      return;
+    }
+    let frame = null;
+    const updateZoom = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        const distance = Math.min(hero.offsetHeight, Math.max(0, -hero.getBoundingClientRect().top));
+        const progress = distance / hero.offsetHeight;
+        background.style.setProperty("--hero-scale", (1 + progress * .28).toFixed(4));
+        background.style.setProperty("--hero-shift", `${(distance * .22).toFixed(2)}px`);
+        content.style.setProperty("--hero-content-shift", `${(-distance * .08).toFixed(2)}px`);
+        frame = null;
+      });
+    };
+    updateZoom();
+    window.addEventListener("scroll", updateZoom, { passive: true });
+    window.addEventListener("resize", updateZoom);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateZoom);
+      window.removeEventListener("resize", updateZoom);
+    };
+  }, [paused]);
+
+  useEffect(() => {
+    if (paused) {
+      setPhraseIndex(0);
+      setDeleting(false);
+      setVisible(phrases[0]);
+      return;
+    }
+    const phrase = phrases[phraseIndex];
+    const complete = visible === phrase;
+    const empty = visible === "";
+    const timeout = setTimeout(() => {
+      if (complete && !deleting) setDeleting(true);
+      else if (empty && deleting) {
+        setDeleting(false);
+        setPhraseIndex((value) => (value + 1) % phrases.length);
+      } else setVisible(phrase.slice(0, visible.length + (deleting ? -1 : 1)));
+    }, complete && !deleting ? 2200 : deleting ? 44 : 82);
+    return () => clearTimeout(timeout);
+  }, [visible, deleting, phraseIndex, paused]);
   return (
-    <section id="top" tabIndex={-1} className="hero-section">
+    <section ref={heroRef} id="top" tabIndex={-1} className="hero-section">
+      <div ref={backgroundRef} aria-hidden="true" className="hero-background" />
+      <div aria-hidden="true" className="hero-scrim" />
       <div className="hero-main frame">
-        <div className="hero-content">
+        <div ref={contentRef} className="hero-content">
           <p className="hero-eyebrow">Mechanical Engineer</p>
-          <h1 className="hero-title">Shariful Alam<span aria-hidden="true">.</span></h1>
-          <p className="hero-statement">I design and test mechanical systems, from wearable sensors to autonomous robots. My research focuses on finite element analysis of bone screw fixation.</p>
+          <h1 className="hero-title">Shariful Alam</h1>
+          <p className="hero-focus">
+            <span className="sr-only">Focus areas include {phrases.join(", ")}.</span>
+            <span aria-hidden="true">{visible}<span className="caret" /></span>
+          </p>
+          <p className="hero-statement">Turning complex mechanics into <br />clear models and working hardware.</p>
           <div className="hero-actions">
             <a href="#projects" className="button-primary">View projects <span aria-hidden="true">↓</span></a>
             <a href="#contact" className="button-secondary">Get in touch <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <img src="images/impeller-concept.webp" width="1254" height="1254" alt="" />
         </div>
       </div>
       <div className="hero-foot frame">
