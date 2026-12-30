@@ -10,8 +10,8 @@ const builtApp = await readFile(resolve(root, "dist", "app.js"), "utf8");
 new Script(builtApp);
 if (/text\/babel|cdn.tailwindcss.com|unpkg.com/.test(html)) throw new Error("Runtime compilation must not be present in the publish build.");
 const css = await readFile(resolve(root, "dist", "styles.css"), "utf8");
-const required = ["About", "Projects", "Stack", "Experience", "Contact", "Shariful Alam"];
-const missing = required.filter((value) => !app.includes(value) && !html.includes(value));
+const required = ["About", "Projects", "Skills", "Experience", "Contact", "Shariful Alam"];
+const missing = required.filter((value) => !html.includes(value));
 if (missing.length) {
   console.error(`Missing required content: ${missing.join(", ")}`);
   process.exit(1);
@@ -28,15 +28,22 @@ for (const asset of assets) {
 }
 for (const asset of [...assets, "favicon.svg", "og-shariful-alam.png"]) {
   if (/\s\d+w(?:,|$)/.test(asset)) continue; // srcset is checked by its individual generated paths.
-  await readFile(resolve(root, "dist", asset));
+  const file = await readFile(resolve(root, "dist", asset));
+  if (!file.length) throw new Error(`Empty portfolio asset: ${asset}`);
+  if (asset.endsWith(".pdf") && file.toString("ascii", 0, 5) !== "%PDF-") throw new Error(`Invalid PDF: ${asset}`);
 }
 for (const match of builtApp.matchAll(/images\/covers\/[\w.-]+\.webp/g)) await readFile(resolve(root, "dist", match[0]));
 for (const id of ["top", "about", "projects", "stack", "experience", "contact", "main-content"]) {
   if (!html.includes(`id="${id}"`)) throw new Error(`Missing prerendered navigation destination: ${id}`);
 }
-const projectCount = (app.match(/\n    title: /g) || []).length;
+const ids = [...html.matchAll(/<article id="(project-[a-z0-9-]+)"/g)].map(match => match[1]);
+const projectCount = (html.match(/class="project-card /g) || []).length;
+if (!projectCount || ids.length !== projectCount || new Set(ids).size !== projectCount) {
+  throw new Error("Each project needs a unique shareable URL.");
+}
+if (ids[0] !== "project-bone-screw" || ids[1] !== "project-headband") throw new Error("Check the two featured projects.");
 if ((html.match(/class="project-title"/g) || []).length !== projectCount) throw new Error("All project titles must be present in the initial HTML.");
-for (const href of ["mailto:ae.shariful@gmail.com", "resume/Shariful-Alam-Resume.pdf"]) {
+for (const href of ["mailto:ae.shariful@gmail.com", "resume/Shariful-Alam-Resume.pdf", "tel:+15168083987", "https://www.linkedin.com/in/sharifulalam1"]) {
   if (!html.includes(`href="${href}"`)) throw new Error(`Missing static contact or resume link: ${href}`);
 }
 for (const marker of [

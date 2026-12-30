@@ -9,7 +9,7 @@ const navSections = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "stack", label: "Stack" },
+  { id: "stack", label: "Skills" },
   { id: "contact", label: "Contact" }
 ];
 
@@ -37,8 +37,7 @@ const vehicleGallery = [
     "src": "images/autonomous-robot.jpg",
     "thumbnail": "images/vehicle-gallery/vehicle-thumb.webp",
     "title": "Autonomous Multi-Mode Vehicle",
-    "alt": "Assembled autonomous vehicle with ultrasonic turret and differential-drive wheels",
-    "crop": true
+    "alt": "Assembled autonomous vehicle with ultrasonic turret and differential-drive wheels"
   },
   {
     "src": "images/vehicle-gallery/isometric-assembly.png",
@@ -160,7 +159,7 @@ const suspensionGallery = [
   {
     "src": "images/suspension-gallery/road-bump.png",
     "thumbnail": "images/suspension-gallery/road-bump-thumb.webp",
-    "title": "Implemented Road Bump Model",
+    "title": "Road Bump Profile",
     "alt": "Implemented Road Bump Model"
   },
   {
@@ -413,21 +412,26 @@ const headbandGallery = [
 
 const projects = [
   {
+    slug: "bone-screw",
+    groups: ["Simulation", "Research"],
     number: "01",
-    title: "Bone-Screw Implant Biomechanics: High Resolution FEA & Mesh Optimization",
-    eyebrow: "NSF Undergraduate Research",
-    description: "High-resolution nonlinear finite element models investigating screw-bone interaction across cortical shells and stochastic trabecular microstructures.",
-    detail: "Developed stochastic Voronoi-based bone geometries in MATLAB and Blender and prepared tetrahedral meshes in Altair HyperMesh. Configured materials, contact, boundary conditions, and implicit analyses in Abaqus/CAE using Abaqus/Standard. Investigated mesh quality and convergence issues while studying how trabecular structure, cortical shells, and screw geometry affect implant–bone interaction.",
-    tags: ["MATLAB", "BLENDER", "ALTAIR HYPERMESH", "ABAQUS/CAE (STANDARD)"],
+    title: "Finite Element Analysis of Bone Screw Pullout",
+    eyebrow: "Biomechanics · NSF Research",
+    description: "I compared strain around screw threads in models of trabecular bone with and without a cortical shell under axial pullout loading.",
+    detail: "I generated stochastic Voronoi models of trabecular bone in MATLAB and Blender, then built tetrahedral meshes in Altair HyperMesh. In Abaqus/Standard, I defined material properties, frictional contact, and displacement-controlled screw pullout. I reviewed force–displacement curves and strain fields to investigate how bone structure and screw geometry affect fixation and to identify mesh and convergence issues.",
+    tags: ["Abaqus/Standard", "HyperMesh", "MATLAB", "Blender"],
     image: "images/bone-screw-mesh-composite-v2.png",
     alt: "Side-by-side high-resolution bone-screw finite element models",
     gallery: boneScrewGallery
   },
   {
+    slug: "headband",
+    groups: ["Design", "Mechatronics"],
     number: "02",
     title: "Wearable Obstacle Detection & Feedback System",
     eyebrow: "Senior Design · Assistive Technology",
-    description: "A headband for people with visual impairments that uses time-of-flight sensors to detect obstacles and potential drop-offs. Directional vibrations communicate the location and proximity of obstacles, while audible alerts warn of changes in ground level.",
+    description: "I led a team of four that built a headband for people with visual impairments. Its obstacle and drop-off alerts worked as expected in 21 controlled tests.",
+    headings: ["Directional feedback", "Drop-off detection", "Mechanical design", "Testing and limitations"],
     detail: [
       "Led a four-person team in the design, development, and testing of a hands-free obstacle detection system for people with visual impairments. The device is designed to supplement traditional mobility aids by providing directional vibration alerts for obstacles ahead and combined vibration and audible alerts for potential drop-offs.",
       "The system uses two time-of-flight (ToF) distance sensors connected to an Arduino Nano ESP32 microcontroller. The forward-facing sensor divides its field of view into 64 detection zones, which are grouped into left, center and right regions. Three vibration motors mounted on the headband indicate the direction of an obstacle. The vibration changes from intermittent to continuous as the wearer moves closer to it.",
@@ -435,7 +439,7 @@ const projects = [
       "The mechanical design includes a custom adjustable sensor mount, a rear electronics enclosure, a removable battery holder with a sliding lock, and individual vibration motor housings. Several 3D-printed prototypes were developed and tested to improve the adjustment mechanism, component fit, sensor clearance and ease of assembly.",
       "The completed prototype was tested in a hallway and at a stair landing. It produced the expected responses across 21 controlled test conditions covering obstacle distance, direction and ground-level changes. Testing also revealed limitations related to head movement and multiple obstacles, identifying areas for further development."
     ],
-    tags: ["SolidWorks CAD", "Onshape CAD", "Mechanical Design", "3D Printing", "Arduino C++", "Embedded Systems", "Sensor Integration", "Prototype Testing"],
+    tags: ["SolidWorks", "Onshape", "Arduino C++", "Mechanical Design", "3D Printing", "Embedded Systems", "Sensor Integration", "Prototype Testing"],
     image: "images/headband/prototype.png",
     alt: headbandGallery[0].alt,
     gallery: headbandGallery,
@@ -447,105 +451,122 @@ const projects = [
     }
   },
   {
+    slug: "vehicle",
+    groups: ["Design", "Mechatronics"],
     number: "03",
-    title: "Autonomous Multi-Mode Vehicle with IMU Guidance & Servo Ultrasonic Turret",
-    eyebrow: "Mechatronics System Design",
-    description: "A 3D-printed differential-drive vehicle using IMU guidance and a servo-mounted ultrasonic sensor to navigate indoors, avoid obstacles, and follow a person.",
-    detail: "Developed a multi-mode autonomous vehicle combining obstacle avoidance and human-following behavior with IMU guidance, a servo-mounted ultrasonic scanning turret, and differential-drive motion. Integrated Arduino control, circuit design, and a SolidWorks-designed, 3D-printed assembly to connect sensing, navigation, and mechanical design in a working prototype.",
-    tags: ["ARDUINO (C/C++)", "IMU", "ULTRASONIC SENSOR", "SERVO TURRET", "DIFFERENTIAL DRIVE", "SOLIDWORKS CAD", "CIRCUIT DESIGN", "3D PRINTING"],
+    title: "Autonomous Vehicle with IMU Guidance",
+    eyebrow: "Mechatronics",
+    description: "A servo-mounted ultrasonic sensor scans the path ahead. The vehicle uses inertial guidance and differential drive to avoid obstacles or follow a person indoors.",
+    detail: "I designed the vehicle assembly in SolidWorks and integrated a 3D-printed chassis, motor drivers, and an Arduino controller. A servo turns the ultrasonic sensor to scan for obstacles. The controller uses distance readings and input from an inertial measurement unit (IMU) to steer by varying the wheel speeds. The vehicle can switch between obstacle avoidance and person following.",
+    tags: ["Arduino C++", "SolidWorks", "3D printing", "IMU integration", "Ultrasonic sensing", "Servo control", "Differential drive", "Circuit design"],
     image: "images/autonomous-robot.jpg",
     alt: "Student-built autonomous differential-drive robotic vehicle",
     gallery: vehicleGallery
   },
   {
+    slug: "turboprop",
+    groups: ["Simulation"],
     number: "04",
     diagram: true,
-    title: "Turboprop Engine Thermodynamic Cycle & Flight Envelope Analysis",
+    title: "Turboprop Performance & Flight Envelope",
     eyebrow: "Aerospace Propulsion",
-    description: "A MATLAB-based turboprop engine model linking thermodynamic cycle analysis with the flight envelope to map thrust, power, fuel consumption, and efficiency across flight speed and altitude.",
-    detail: "Developed a MATLAB-based analysis of a turboprop engine thermodynamic cycle and its flight envelope. Mapped thrust, power, equivalent brake-specific fuel consumption (EBSFC), and thermodynamic, propulsive, and overall efficiency across flight speed and altitude to evaluate performance tradeoffs and inform efficiency optimization.",
-    tags: ["MATLAB", "Brayton Cycle", "Flight Envelope", "Thermodynamics", "Efficiency Optimization"],
+    description: "I mapped thrust, power, fuel consumption, and efficiency against airspeed and altitude to compare operating points across the flight envelope.",
+    detail: "I modeled the turboprop Brayton cycle in MATLAB and evaluated the engine at combinations of flight speed and altitude within the flight envelope. I plotted thrust, shaft power, and equivalent brake-specific fuel consumption (EBSFC) alongside thermal, propulsive, and overall efficiency to compare how they change with flight conditions.",
+    tags: ["MATLAB", "Brayton cycle", "Efficiency mapping", "Thermodynamics", "Flight envelope"],
     image: "images/combined-engine-performance.png",
     alt: "Combined turboprop thrust, power, fuel consumption, and efficiency plots",
     gallery: turbopropGallery
   },
   {
+    slug: "c-clamp",
+    groups: ["Design"],
     number: "05",
-    title: "Machined Aluminum C-Clamp & Machine Shop Manufacturing",
+    title: "Aluminum C-Clamp Fabrication & Manual Machining",
     eyebrow: "Manufacturing & Prototyping",
-    description: "A functional aluminum C-clamp fabricated from raw stock through manual milling, drilling, tapping, lathe threading, assembly, and dimensional inspection, with exposure to the CNC manufacturing workflow.",
-    detail: "Manufactured and assembled a functional aluminum C-clamp from raw stock using engineering drawings to guide manual milling, drilling, tapping, and lathe threading. Checked dimensions and part fit during fabrication and assembly. Observed the instructor-led CNC programming and machining workflow as part of the project; the finished clamp also includes laser engraving. The project connected drawing interpretation, machining sequence, and dimensional inspection with a working mechanical assembly.",
-    tags: ["ENGINEERING DRAWINGS", "MANUAL MILLING", "DRILLING & TAPPING", "LATHE THREADING", "ASSEMBLY", "DIMENSIONAL INSPECTION", "CNC WORKFLOW EXPOSURE"],
+    description: "Working from engineering drawings, I machined the frame, cut the screw threads on a lathe, and checked dimensions and fit during assembly.",
+    detail: "I used engineering drawings to machine an aluminum C-clamp from raw stock. I milled, drilled, and tapped the frame, cut threads on a lathe, and checked the dimensions and fit of the parts during assembly. I observed the instructor program and operate the CNC machine. The finished frame features laser engraving.",
+    tags: ["Manual milling", "Lathe threading", "Inspection", "Engineering drawings", "Drilling & tapping", "Assembly", "CNC workflow exposure"],
     image: "images/c-clamp-gallery/1.png",
     alt: "Completed machined and laser-engraved aluminum C-clamp held in hand",
     gallery: clampGallery
   },
   {
+    slug: "suspension",
+    groups: ["Simulation"],
     number: "06",
     diagram: true,
-    title: "Half-Car Suspension Dynamics Modeling & Ride Comfort Optimization",
+    title: "Half-Car Suspension & Ride Comfort",
     eyebrow: "Systems Dynamics",
-    description: "A half-car suspension model studying wheel motion, chassis bounce, and pitch over a road bump, with stiffness and damping tuned to improve ride comfort.",
-    detail: "Developed a half-car suspension dynamics model using nominal Tesla Model 3 parameters to study coupled wheel, chassis, and pitch motion over a road bump. Formulated the equations of motion from free body diagrams, represented the system in state-space form, and simulated its transient response using MATLAB / Simulink and the ODE45 solver. Compared baseline and tuned suspension responses to evaluate how stiffness and damping influence vibration and ride comfort.",
-    tags: ["MATLAB / Simulink", "State-Space Modeling", "Vibrations", "System Dynamics", "ODE45 Solver", "Ride Comfort Optimization"],
+    description: "I varied spring stiffness and damping in a four-degree-of-freedom model to compare wheel motion, body bounce, and pitch over a road bump.",
+    detail: "I built a half-car model using nominal Tesla Model 3 parameters. Its four degrees of freedom describe the vertical motion of both wheels, body bounce, and pitch. I derived the equations from free-body diagrams, wrote them in state-space form, and simulated the response to a road bump in MATLAB and Simulink using ode45. I compared baseline and tuned responses to evaluate how stiffness and damping affect ride comfort.",
+    tags: ["MATLAB", "Simulink", "State-space modeling", "Vibrations", "System dynamics", "ode45", "Ride comfort"],
     image: "images/suspension-overview.png",
     alt: "Half-car suspension overview with vehicle, dynamics model, road bump, and response plots",
     gallery: suspensionGallery
   },
   {
+    slug: "optical-sensor",
+    groups: ["Research", "Simulation", "Design"],
     number: "07",
-    title: "Optical Whispering Gallery Mode (WGM) Wall Shear Stress Sensor",
-    eyebrow: "UREP Research",
-    description: "An existing optical wall shear stress sensor redesigned to reduce membrane stiffness and increase deformation, addressing limited sensitivity in whispering gallery mode sensing.",
-    detail: "Refined an existing wall shear stress sensor that transfers flow-induced deformation from a floating element through a beam to a PDMS microsphere, where whispering gallery mode resonance provides the optical readout. Addressed excessive membrane stiffness by enlarging the membrane and repositioning it beneath the brass plate, above the supporting ring, to allow greater deflection and improve deformation transfer. The work combined SolidWorks CAD and structural simulation with microsphere fabrication and sensor assembly; experimental validation of the redesigned sensor remained future work.",
-    tags: ["Optical Sensing", "Whispering Gallery Mode", "SolidWorks CAD and FEA", "Micro-Fabrication", "PDMS Microspheres", "Aerodynamic Sensor"],
+    title: "Optical Wall Shear Stress Sensor",
+    eyebrow: "Optical Sensing · UREP Research",
+    description: "A stiff membrane limited the sensor’s response. I helped enlarge and reposition it to transfer more motion to a silicone microsphere. We did not measure the change in sensitivity during this phase.",
+    detail: "In this sensor, a floating element responds to fluid flow. A beam transmits motion to a PDMS microsphere, where a shift in whispering gallery mode resonance provides the optical signal. I enlarged the membrane and moved it between the brass plate and the supporting ring to allow greater deflection. I modeled the revised assembly in SolidWorks and helped fabricate the microspheres and assemble the sensor. Experimental validation was outside the scope of this phase.",
+    tags: ["SolidWorks", "Structural FEA", "Optical sensing", "Whispering gallery modes", "PDMS microspheres", "Sensor assembly"],
     image: "images/wgm-gallery/cover.png",
     alt: "Optical wall shear stress sensor assembly with microsphere sensing element",
     gallery: wgmGallery
   },
   {
+    slug: "bridge",
+    groups: ["Design", "Simulation"],
     number: "08",
-    title: "High-Efficiency Howe Truss Paper Bridge",
+    title: "Howe Truss Paper Bridge",
     eyebrow: "Structural Design & Testing",
-    description: "A modified Howe truss built from rolled paper and glued joints, using force-distribution analysis and reinforced compression members to maximize load capacity relative to weight.",
-    detail: "Designed and fabricated a modified Howe truss paper bridge to maximize load capacity relative to structural weight. Truss simulations guided a 2:1 span-to-height ratio and more even axial-force distribution. Thicker rolled-paper compression members and paper-mache joints formed the final structure. Load testing demonstrated the highest supported load in the class and showed how rope contact and load placement affected local deformation; the available test setup did not establish the bridge’s ultimate capacity.",
-    tags: ["Structural Optimization", "Truss Simulation", "Autodesk Inventor", "Statics & Mechanics", "Fabrication"],
+    description: "I used a truss simulation to select a 2:1 span-to-height ratio and reinforced the compression members with thicker rolls of paper. The bridge supported the highest load tested in the class.",
+    detail: "I modeled a modified Howe truss to distribute axial forces more evenly while keeping the paper bridge light. I used a 2:1 span-to-height ratio, thicker rolls for members in compression, and papier-mâché joints. The bridge supported the highest load tested in the class. Rope contact and load placement affected local deformation, and the test setup limited how much weight we could apply. The ultimate capacity remains unknown.",
+    tags: ["Inventor", "Truss analysis", "Load testing", "Statics & mechanics", "Fabrication"],
     image: "images/bridge-gallery/cover.png",
     alt: "Completed modified Howe truss paper bridge",
     gallery: bridgeGallery
   },
   {
+    slug: "wind-turbine",
+    groups: ["Design"],
     number: "09",
-    title: "Comparative Material Selection for Wind Turbine Blades Using Ashby Methodology",
+    title: "Wind Turbine Blade Material Selection",
     eyebrow: "Materials Selection",
-    description: "A comparative materials study using Ashby charts and Ansys GRANTA EduPack to balance blade weight, strength, fatigue resistance, environmental durability, and cost.",
-    detail: "Evaluated wind turbine blade materials through literature-based comparison and systematic Ashby screening in Ansys GRANTA EduPack, with IEC 61400 standards providing design context. Compared metals, ceramics, and composites, then screened candidates by strength-to-weight ratio, fracture toughness, a density limit of 1,800 kg/m³, and water durability. Assessed shortlisted CFRP, GFRP, and magnesium alloys for fatigue strength, thermal behavior, and cost. Both studies favored CFRP under the selected criteria while identifying cost, brittleness, manufacturing, and environmental tradeoffs.",
-    tags: ["Ansys GRANTA EduPack", "Ashby Charts", "Composites (CFRP/GFRP)", "Fatigue Analysis", "Materials Selection", "IEC 61400 Standards"],
+    description: "I screened materials against a density limit of 1,800 kg/m³ and compared fatigue strength at 10⁷ cycles. Carbon fiber composites ranked highest under the selected criteria, with cost a key tradeoff.",
+    detail: "I compared materials reported in the literature with an independent Ashby screening in Ansys GRANTA EduPack. I screened metals, ceramics, and composites for specific strength, fracture toughness, density, and resistance to water. I then compared carbon and glass fiber composites with magnesium alloys on fatigue strength, thermal behavior, and cost. Both approaches favored carbon fiber reinforced polymer under the selected criteria, though cost and manufacturing constraints remained important.",
+    tags: ["GRANTA EduPack", "Ashby charts", "Composites", "Fatigue analysis", "Materials selection", "IEC 61400 design context"],
     image: "images/wind-turbine-blade.jpg",
     alt: "Wind turbine rotor and blades viewed from below",
     gallery: windGallery
   },
   {
+    slug: "countershaft",
+    groups: ["Design"],
     number: "10",
-    title: "Countershaft Machine Element Design & DE-Soderberg Fatigue Analysis",
+    title: "Countershaft Sizing & Fatigue Analysis",
     eyebrow: "Machine Element Design",
-    description: "A complete stress and fatigue analysis of a multi-pulley countershaft assembly, determining the minimum shaft diameter for infinite life using the Distortion Energy Soderberg (DE-Soderberg) criterion.",
-    detail: "Analyzed a multi-pulley countershaft assembly by resolving belt forces and bearing reactions, establishing bending moments and transmitted torque, and identifying the critical shaft section. Combined alternating bending and steady torsion with stress-concentration factors, notch sensitivity, and corrected endurance strength for AISI 1050 hot-rolled steel. Applied the Distortion Energy Soderberg fatigue criterion with a factor of safety of three to determine the minimum shaft diameter for infinite-life design.",
-    tags: ["Machine Element Design", "Fatigue Analysis", "DE-Soderberg Criterion", "Notch Sensitivity", "Bending & Torsion", "AISI 1050 Steel"],
-    moreProject: true,
-    gallery: []
+    description: "I used belt loads and bearing reactions to locate the critical section of an AISI 1050 steel shaft. I sized it for combined bending and torsion with a safety factor of three.",
+    detail: "I started with the 300 N and 50 N belt tensions on a 320 mm pulley. Their difference acting at a 160 mm radius gave a transmitted torque of 40 N·m. I resolved bearing reactions and bending moments to find the critical shaft section. I then applied the DE-Soderberg criterion to alternating bending and steady torsion, accounting for stress concentrations, notch sensitivity, and the corrected endurance limit of hot-rolled AISI 1050 steel.",
+    tags: ["Fatigue analysis", "DE-Soderberg", "Shaft design", "Notch sensitivity", "Bending & torsion", "AISI 1050 steel"],
+    image: "images/countershaft-analysis.png",
+    alt: "Pulley forces and torque calculations for a two-pulley countershaft",
+    gallery: [{ src: "images/countershaft-analysis.png", title: "Pulley loads and torque balance", alt: "Shaft loading diagram and calculation of the 40 N·m torque transmitted between the pulleys" }]
   }
 ];
 
 const stackRows = [
-  ["SolidWorks", "MATLAB / Simulink", "Abaqus/CAE", "HyperMesh"],
+  ["SolidWorks", "Onshape", "MATLAB / Simulink", "Abaqus/CAE", "HyperMesh"],
   ["Inventor", "AutoCAD", "Arduino C/C++"],
   ["Blender", "Multisim", "GRANTA EduPack", "Excel"]
 ];
 
 const experiences = [
-  { role: "Undergraduate Biomechanics Research Assistant", place: "Dr. Wei Zeng · NSF Research", date: "May 2026 — Present · Old Westbury, NY · On-Site", copy: "Conduct NSF-funded computational research on bone-screw implant fixation, investigating how trabecular porosity, cortical shells, and screw geometry influence pull-out mechanics. Develop bone geometries and finite element meshes using MATLAB, Blender, and HyperMesh, and configure implicit nonlinear contact analyses in Abaqus/Standard. Review biomechanics literature to inform modeling assumptions, mesh refinement, and interpretation of implant–bone interaction." },
-  { role: "Undergraduate Research Assistant", place: "Dr. Tindaro Ioppolo · Undergraduate Research and Entrepreneurship Program (UREP)", date: "Sep 2025 — Apr 2026 · Old Westbury, NY · On-Site", copy: "Collaborated on the redesign of an optical wall shear stress sensor using whispering gallery mode resonance in PDMS microspheres. Addressed limited sensitivity by reducing membrane stiffness and improving deformation transfer through the sensing assembly. Combined SolidWorks modeling and structural simulation with microsphere fabrication and sensor assembly to prepare the revised design for future experimental validation." },
+  { role: "Biomechanics Research Assistant", place: "New York Institute of Technology · Dr. Wei Zeng", date: "May 2026 — Present · Old Westbury, NY · On-Site", copy: "Study how bone porosity, the cortical shell, and screw geometry affect implant fixation in NSF-funded research. Build nonlinear pullout models in Abaqus/Standard and analyze force–displacement curves and strain fields. Investigate mesh quality and contact behavior when a simulation fails to converge." },
+  { role: "Optical Sensor Research Assistant", place: "NYIT · Dr. Tindaro Ioppolo · Undergraduate Research and Entrepreneurship Program (UREP)", date: "Sep 2025 — Apr 2026 · Old Westbury, NY · On-Site", copy: "Redesigned the membrane of an optical wall shear stress sensor in SolidWorks to allow greater deflection. Used structural simulation to examine the new geometry and helped fabricate PDMS microspheres and assemble the sensor for future testing." },
   { role: "Peer Tutor", place: "NYIT Office of Academic Success and Enrichment", date: "Mar 2024 — Dec 2026 · Old Westbury, NY · Hybrid", copy: "Supported approximately 15 undergraduates in manufacturing, thermodynamics, CAD, MATLAB, physics, and circuits across two to three tutoring sessions per week. Guided students through engineering problems step by step and helped them use engineering software for coursework. Tracked individual progress and adjusted sessions to address recurring difficulties." },
   { role: "Mathematics Tutor", place: "NYIT Math Resource Center", date: "Oct 2025 — Dec 2026 · Old Westbury, NY · On-Site", copy: "Provided tutoring in precalculus, differential equations, and linear algebra to six students across two weekly sessions. Worked through examples with students and helped them apply the same methods to their coursework. Recorded attendance and progress after each session to identify topics to revisit." }
 ];
@@ -560,77 +581,11 @@ function SmoothScroll() {
   const paused = useContext(MotionContext);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let current = window.scrollY;
-    let target = current;
     let frame = null;
-    let destination = null;
-    let lastFrameTime = performance.now();
-
-    const limit = (value) => Math.min(Math.max(0, document.documentElement.scrollHeight - window.innerHeight), Math.max(0, value));
-
     const stop = () => {
       if (frame !== null) cancelAnimationFrame(frame);
       frame = null;
-      destination = null;
-      current = window.scrollY;
-      target = current;
     };
-
-    const finish = () => {
-      window.scrollTo(0, target);
-      current = target;
-      frame = null;
-      destination?.focus({ preventScroll: true });
-      destination = null;
-    };
-
-    const animate = (now) => {
-      const elapsed = Math.min(64, Math.max(1, now - lastFrameTime));
-      lastFrameTime = now;
-      target = destination ? scrollTargetFor(destination) : limit(target);
-      const distance = target - current;
-      const easing = 1 - Math.pow(1 - .066, elapsed / (1000 / 60));
-      current += distance * easing;
-
-      if (Math.abs(distance) < .08) {
-        finish();
-        return;
-      }
-
-      window.scrollTo(0, current);
-      frame = requestAnimationFrame(animate);
-    };
-
-    const begin = () => {
-      if (frame === null) {
-        lastFrameTime = performance.now();
-        frame = requestAnimationFrame(animate);
-      }
-    };
-
-    const onWheel = (event) => {
-      if (document.querySelector("dialog[open]") || event.defaultPrevented || (motion.matches || paused) || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-        stop();
-        return;
-      }
-      // Leave nested scrolling surfaces, including the navigation pill, in native control.
-      for (let node = event.target; node instanceof Element && node !== document.body; node = node.parentElement) {
-        if (node.scrollHeight > node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY)) {
-          stop();
-          return;
-        }
-      }
-      if (destination) stop();
-      event.preventDefault();
-      if (frame === null) {
-        current = window.scrollY;
-        target = current;
-      }
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-      target = limit(target + event.deltaY * unit);
-      begin();
-    };
-
     const onAnchorClick = (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
       const anchor = event.target.closest('a[href^="#"]');
@@ -642,112 +597,38 @@ function SmoothScroll() {
       if (!element) return;
       event.preventDefault();
       stop();
-      destination = element;
-      current = window.scrollY;
-      target = scrollTargetFor(element);
       if (window.location.hash !== selector) window.history.pushState(null, "", selector);
-      if ((motion.matches || paused)) finish();
-      else begin();
+      const start = performance.now();
+      const y = window.scrollY;
+      const animate = (now) => {
+        const progress = paused || motion.matches ? 1 : Math.min(1, (now - start) / 440);
+        const target = scrollTargetFor(element);
+        window.scrollTo(0, y + (target - y) * (1 - (1 - progress) ** 3));
+        if (progress < 1) frame = requestAnimationFrame(animate);
+        else {
+          frame = null;
+          element.focus({ preventScroll: true });
+        }
+      };
+      animate(start);
     };
-
     const onKeyDown = (event) => {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab", "Escape"].includes(event.key)) stop();
     };
-
-    const syncNativeScroll = () => {
-      if (frame === null) {
-        current = window.scrollY;
-        target = current;
-      }
-    };
-
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("scroll", syncNativeScroll, { passive: true });
+    const interrupts = ["wheel", "pointerdown", "touchstart", "popstate", "hashchange", "portfolio:dialog-open"];
+    interrupts.forEach(type => window.addEventListener(type, stop, { passive: true }));
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", stop, { passive: true });
-    window.addEventListener("touchstart", stop, { passive: true });
-    window.addEventListener("popstate", stop);
-    window.addEventListener("hashchange", stop);
-    window.addEventListener("portfolio:dialog-open", stop);
     motion.addEventListener("change", stop);
     document.addEventListener("click", onAnchorClick);
     return () => {
       stop();
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("scroll", syncNativeScroll);
+      interrupts.forEach(type => window.removeEventListener(type, stop));
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", stop);
-      window.removeEventListener("touchstart", stop);
-      window.removeEventListener("popstate", stop);
-      window.removeEventListener("hashchange", stop);
-      window.removeEventListener("portfolio:dialog-open", stop);
       motion.removeEventListener("change", stop);
       document.removeEventListener("click", onAnchorClick);
     };
   }, [paused]);
-
   return null;
-}
-
-function ParticleField() {
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas.getContext("2d");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame;
-    let particles = [];
-    const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * ratio;
-      canvas.height = window.innerHeight * ratio;
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.min(96, Math.max(42, Math.floor(window.innerWidth / 15)));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 1.2 + .25,
-        vx: (Math.random() - .5) * .12,
-        vy: (Math.random() - .5) * .12
-      }));
-    };
-    const render = () => {
-      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      particles.forEach((particle, index) => {
-        if (!reduced) {
-          particle.x = (particle.x + particle.vx + window.innerWidth) % window.innerWidth;
-          particle.y = (particle.y + particle.vy + window.innerHeight) % window.innerHeight;
-        }
-        context.beginPath();
-        context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
-        context.fillStyle = index % 9 === 0 ? "rgba(245,158,11,.72)" : "rgba(232,224,205,.30)";
-        context.fill();
-      });
-      for (let i = 0; i < particles.length; i += 1) {
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const distance = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
-          if (distance < 105) {
-            context.beginPath();
-            context.moveTo(particles[i].x, particles[i].y);
-            context.lineTo(particles[j].x, particles[j].y);
-            context.strokeStyle = `rgba(176,137,73,${(1 - distance / 105) * .12})`;
-            context.stroke();
-          }
-        }
-      }
-      if (!reduced) frame = requestAnimationFrame(render);
-    };
-    resize();
-    render();
-    window.addEventListener("resize", resize);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-75" />;
 }
 
 function Reveal({ children, className = "", delay = 0 }) {
@@ -756,7 +637,7 @@ function Reveal({ children, className = "", delay = 0 }) {
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (paused) {
       node.classList.add("is-visible");
       return;
     }
@@ -765,7 +646,7 @@ function Reveal({ children, className = "", delay = 0 }) {
         node.classList.add("is-visible");
         observer.unobserve(node);
       }
-    }, { threshold: .14, rootMargin: "0px 0px -5%" });
+    }, { threshold: 0, rootMargin: "100px 0px" });
     observer.observe(node);
     return () => observer.disconnect();
   }, [paused]);
@@ -773,259 +654,118 @@ function Reveal({ children, className = "", delay = 0 }) {
 }
 
 function Navbar() {
-  const paused = useContext(MotionContext);
-  const [compact, setCompact] = useState(false);
   const [active, setActive] = useState("top");
-  const [indicator, setIndicator] = useState({ left: 4, width: 52 });
-  const sliderRef = useRef(null);
-  const itemRefs = useRef({});
-  const navigationLockRef = useRef(null);
+  const [open, setOpen] = useState(false);
+  const menu = useRef(null);
+  const toggle = useRef(null);
 
   useEffect(() => {
+    const sections = navSections.map(({ id }) => document.getElementById(id));
     const update = () => {
-      setCompact(window.scrollY > window.innerHeight * .62);
-      if (navigationLockRef.current) {
-        const destination = document.getElementById(navigationLockRef.current);
-        if (destination && Math.abs(window.scrollY - scrollTargetFor(destination)) > 2) return;
-        navigationLockRef.current = null;
-      }
-      const marker = window.scrollY + window.innerHeight * .38;
-      let current = "top";
-      navSections.forEach((section) => {
-        const element = document.getElementById(section.id);
-        if (element && element.offsetTop <= marker) current = section.id;
-      });
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = "contact";
-      setActive((value) => value === current ? value : current);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      const marker = Math.min(window.innerHeight * .35, 300);
+      const current = sections.filter(el => el.getBoundingClientRect().top <= marker).pop();
+      setActive(atEnd ? "contact" : current?.id || "top");
     };
     update();
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, []);
 
   useEffect(() => {
-    const releaseLock = () => { navigationLockRef.current = null; };
-    window.addEventListener("wheel", releaseLock, { passive: true });
-    window.addEventListener("touchstart", releaseLock, { passive: true });
-    window.addEventListener("pointerdown", releaseLock, { passive: true });
-    window.addEventListener("keydown", releaseLock);
-    window.addEventListener("popstate", releaseLock);
+    if (!open) return;
+    function dismiss(event) {
+      if (!menu.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
     return () => {
-      window.removeEventListener("wheel", releaseLock);
-      window.removeEventListener("touchstart", releaseLock);
-      window.removeEventListener("pointerdown", releaseLock);
-      window.removeEventListener("keydown", releaseLock);
-      window.removeEventListener("popstate", releaseLock);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
     };
-  }, []);
-
-  useEffect(() => {
-    const slider = sliderRef.current;
-    const item = itemRefs.current[active];
-    if (!slider || !item) return;
-    let disposed = false;
-    const positionIndicator = () => {
-      if (disposed) return;
-      setIndicator({ left: item.offsetLeft, width: item.offsetWidth });
-      const desiredLeft = item.offsetLeft - slider.clientWidth / 2 + item.offsetWidth / 2;
-      slider.scrollTo({ left: Math.max(0, desiredLeft), behavior: paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    };
-    const frame = requestAnimationFrame(positionIndicator);
-    window.addEventListener("resize", positionIndicator);
-    if (document.fonts?.ready) document.fonts.ready.then(positionIndicator);
-    const observer = new ResizeObserver(positionIndicator);
-    observer.observe(slider);
-    observer.observe(item);
-    return () => {
-      disposed = true;
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", positionIndicator);
-    };
-  }, [active, compact, paused]);
+  }, [open]);
 
   return (
-    <header className={`nav-shell fixed inset-x-0 top-0 z-50 ${compact ? "is-compact" : ""}`}>
-      <nav aria-label="Primary" className={`primary-nav mx-auto flex max-w-7xl items-center gap-4 px-3 transition-all duration-300 sm:px-8 ${compact ? "h-16" : "h-20"}`}>
-        <div ref={sliderRef} className="nav-slider" aria-label="Portfolio sections">
-          <span aria-hidden="true" className="nav-active-pill" style={{ width: `${indicator.width}px`, transform: `translateX(${indicator.left}px)` }} />
-          {navSections.map((section) => (
-            <a
-              key={section.id}
-              ref={(node) => { if (node) itemRefs.current[section.id] = node; }}
-              href={`#${section.id}`}
-              className={`nav-slider-link ${active === section.id ? "is-active" : ""}`}
-              aria-current={active === section.id ? "location" : undefined}
-              aria-label={section.id === "top" ? "Shariful Alam — back to top" : undefined}
-              onClick={(event) => {
-                if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                navigationLockRef.current = section.id;
-                setActive(section.id);
-              }}
-            >
-              {section.id === "top" ? <>SA<span className="brand-dot">.</span></> : section.label}
-            </a>
+    <header className="nav-shell">
+      <nav ref={menu} aria-label="Primary" className="primary-nav frame" onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}>
+        <a className="brand" href="#top" aria-label="Shariful Alam — back to top" onClick={() => setOpen(false)}>SA<span>.</span></a>
+        <button type="button" className="menu-toggle" ref={toggle} aria-controls="sections" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Close" : "Menu"}<svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d={open ? "M3 3l14 14M3 17L17 3" : "M1 6h18M1 14h18"}/></svg>
+        </button>
+        <div id="sections" className={open ? "nav-links open" : "nav-links"}>
+          {navSections.slice(1).map(({id, label}) => (
+            <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>
           ))}
         </div>
-        <a href="resume/Shariful-Alam-Resume.pdf" className="nav-resume button-secondary" target="_blank" rel="noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+        <a href="resume/Shariful-Alam-Resume.pdf" className="nav-resume" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Résumé <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
   );
 }
 
 function Hero() {
-  const paused = useContext(MotionContext);
-  const phrases = [
-    "Mechanical Design",
-    "Nonlinear FEA",
-    "Thermal Systems",
-    "Flight & Propulsion",
-    "Vehicle Dynamics",
-    "Robotics & Controls",
-    "CAD to Fabrication"
-  ];
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [visible, setVisible] = useState(phrases[0]);
-  const [deleting, setDeleting] = useState(false);
-  const heroRef = useRef(null);
-  const backgroundRef = useRef(null);
-  const contentRef = useRef(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const background = backgroundRef.current;
-    const content = contentRef.current;
-    if (!hero || !background || !content) return;
-    if (paused) {
-      background.style.setProperty("--hero-scale", "1.04");
-      background.style.setProperty("--hero-shift", "0px");
-      content.style.setProperty("--hero-content-shift", "0px");
-      return;
-    }
-    let frame = null;
-    const updateZoom = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        const distance = Math.min(hero.offsetHeight, Math.max(0, -hero.getBoundingClientRect().top));
-        const progress = distance / hero.offsetHeight;
-        background.style.setProperty("--hero-scale", (1 + progress * .28).toFixed(4));
-        background.style.setProperty("--hero-shift", `${(distance * .22).toFixed(2)}px`);
-        content.style.setProperty("--hero-content-shift", `${(-distance * .08).toFixed(2)}px`);
-        frame = null;
-      });
-    };
-    updateZoom();
-    window.addEventListener("scroll", updateZoom, { passive: true });
-    window.addEventListener("resize", updateZoom);
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateZoom);
-      window.removeEventListener("resize", updateZoom);
-    };
-  }, [paused]);
-
-  useEffect(() => {
-    if (paused) {
-      setVisible(phrases[0]);
-      return;
-    }
-    const phrase = phrases[phraseIndex];
-    const complete = visible === phrase;
-    const empty = visible === "";
-    const timeout = setTimeout(() => {
-      if (complete && !deleting) setDeleting(true);
-      else if (empty && deleting) {
-        setDeleting(false);
-        setPhraseIndex((value) => (value + 1) % phrases.length);
-      } else setVisible(phrase.slice(0, visible.length + (deleting ? -1 : 1)));
-    }, complete ? 1300 : deleting ? 44 : 82);
-    return () => clearTimeout(timeout);
-  }, [visible, deleting, phraseIndex, paused]);
   return (
-    <section ref={heroRef} id="top" tabIndex={-1} className="hero-section relative isolate flex min-h-screen items-end overflow-hidden px-5 pb-8 pt-28 sm:px-8 sm:pb-10 lg:pb-8">
-      <div ref={backgroundRef} aria-hidden="true" className="hero-background absolute inset-0 -z-20" />
-      <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
-      <div ref={contentRef} className="hero-content relative w-full text-left">
-        <div className="hero-eyebrow mb-5 flex items-center justify-start gap-4 text-accent">
-          <span className="accent-line" /> MECHANICAL ENGINEERING
+    <section id="top" tabIndex={-1} className="hero-section">
+      <div className="hero-main frame">
+        <div className="hero-content">
+          <p className="hero-eyebrow">Mechanical Engineer</p>
+          <h1 className="hero-title">Shariful Alam<span aria-hidden="true">.</span></h1>
+          <p className="hero-statement">I design and test mechanical systems, from wearable sensors to autonomous robots. My research focuses on finite element analysis of bone screw fixation.</p>
+          <div className="hero-actions">
+            <a href="#projects" className="button-primary">View projects <span aria-hidden="true">↓</span></a>
+            <a href="#contact" className="button-secondary">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <h1 className="hero-title font-display text-[clamp(3.9rem,9.5vw,8rem)] font-bold leading-[.84] text-foreground">Shariful Alam</h1>
-        <p className="mt-5 min-h-8 font-mono text-base text-accent sm:text-lg"><span className="sr-only">Focus areas: {phrases.join(", ")}.</span><span aria-hidden="true">{visible}<span className="caret" /></span></p>
-        <p className="hero-statement mt-4 text-foreground">
-          <span className="hero-statement-text">
-            <span className="hero-statement-line">Turning complex mechanics into</span>
-            <span className="hero-statement-line">clear models and working hardware.</span>
-          </span>
-        </p>
-        <p className="hero-statement-support mt-4 max-w-xl text-base text-foreground/80 sm:text-lg">From nonlinear FEA and system dynamics to autonomous robotics and hands-on fabrication.</p>
-        <div className="mt-7 flex flex-col justify-start gap-3 sm:flex-row">
-          <a href="#projects" className="button-primary">View projects <span aria-hidden="true">↓</span></a>
-          <a href="#contact" className="button-secondary">GET IN TOUCH</a>
+        <div className="hero-art" aria-hidden="true">
+          <img src="images/impeller-concept.webp" width="1254" height="1254" alt="" />
         </div>
-        <a href="resume/Shariful-Alam-Resume.pdf" className="hero-resume-link" target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a>
       </div>
-      <a href="#about" aria-label="Scroll to About" className="scroll-cue absolute bottom-7 right-5 font-mono text-[.62rem] uppercase tracking-[.2em] text-foreground/60 sm:right-8">Scroll<span className="ml-2 text-accent">↓</span></a>
+      <div className="hero-foot frame">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" strokeWidth="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>New York, NY</span>
+        <i aria-hidden="true"/>
+        <a href="#about">About me <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
   );
 }
 
-function SectionIntro({ index, label, title, copy }) {
+function SectionIntro({ index, title }) {
   return (
-    <Reveal className="section-intro">
-      <p className="section-kicker"><span>{index}</span>{label}</p>
-      <div className={`section-intro-main${copy ? " has-copy" : ""}`}>
-        <h2 className="section-heading">{title}</h2>
-        {copy && <p className="section-intro-copy">{copy}</p>}
-      </div>
-    </Reveal>
+    <div className="section-intro">
+      <span aria-hidden="true">{index}</span>
+      <h2 className="section-heading">{title}</h2>
+    </div>
   );
 }
 
 function About() {
-  const capabilities = [
-    {
-      number: "01",
-      title: "Analyze",
-      copy: "Nonlinear FEA, system dynamics, fatigue, structural forces, and thermodynamic cycle modeling."
-    },
-    {
-      number: "02",
-      title: "Design",
-      copy: "CAD, machine elements, materials selection, mechanisms, and design for manufacturing."
-    },
-    {
-      number: "03",
-      title: "Build & Validate",
-      copy: "Mechatronics, prototyping, machining, 3D printing, experimental testing, and iteration."
-    }
-  ];
   return (
-    <section id="about" tabIndex={-1} className="about-section section-shell border-t border-border">
-      <p className="section-kicker about-section-label"><span>01</span>About</p>
+    <section id="about" tabIndex={-1} className="about-section section-shell">
       <div className="about-layout">
         <Reveal className="portrait-frame">
-          <img src="profile/Shariful-Alam.jpg" alt="MD Shariful Alam" className="h-full w-full object-cover" />
+          <img src="profile/Shariful-Alam.jpg" alt="Md Shariful Alam" loading="lazy" />
         </Reveal>
-        <Reveal delay={80} className="about-copy">
-          <h2 className="about-heading">Engineering at the intersection of <span className="text-accent">simulation, motion, and making.</span></h2>
+        <Reveal className="about-copy">
+          <SectionIntro index="01" title="About me" />
           <div className="about-body">
-            <p>I earned my B.S. in Mechanical Engineering with a minor in Mathematics from New York Institute of Technology in December 2026. My work combines first-principles analysis and CAD with model development, fabrication, and testing.</p>
-            <p>My projects span implant biomechanics, vehicle dynamics, autonomous robotics, machine-element fatigue, optical sensing, materials selection, structural testing, and turboprop performance. I use SolidWorks, Inventor, MATLAB, Abaqus/CAE, HyperMesh, and Arduino C++ to investigate mechanical behavior and develop physical prototypes. Machine-shop work includes manual machining, dimensional inspection, and instructor-led exposure to CNC manufacturing.</p>
+            <p>I earned my B.S. in Mechanical Engineering with a minor in Mathematics from New York Institute of Technology in December 2026.</p>
+            <p>In my biomechanics research, I use nonlinear finite element analysis to study how bone structure and screw geometry affect implant fixation. In the machine shop, I’ve used engineering drawings to mill parts, cut threads on a lathe, and check the fit of an assembly.</p>
+            <p>For my senior design project, I led a four-person team building a wearable obstacle detector. When the pins on our sensor adjustment knob broke, we replaced them with a rim and groove. The revised mechanism held all five angle settings.</p>
           </div>
+          <a className="inline-link" href="#experience">Experience &amp; education <span aria-hidden="true">↓</span></a>
         </Reveal>
-      </div>
-      <div className="capability-grid" aria-label="Engineering capabilities">
-        {capabilities.map((capability, index) => (
-          <Reveal key={capability.title} delay={80 + index * 70} className="capability-item">
-            <span>{capability.number}</span>
-            <h3>{capability.title}</h3>
-            <p>{capability.copy}</p>
-          </Reveal>
-        ))}
       </div>
     </section>
   );
@@ -1040,18 +780,43 @@ function ProjectDialog({ project, onClose }) {
   const [expanded, setExpanded] = useState(false);
   const imageButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const scrollBeforeZoom = useRef(0);
+  const touch = useRef(null);
+  const [linkState, setLinkState] = useState("Copy link");
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.origin + window.location.pathname + window.location.hash);
+      setLinkState("Link copied");
+    } catch {
+      setLinkState("Copy URL from address bar");
+    }
+  }
+  useEffect(() => {
+    if (linkState === "Copy link") return;
+    const timer = setTimeout(() => setLinkState("Copy link"), 2600);
+    return () => clearTimeout(timer);
+  }, [linkState]);
   const closeViewer = () => {
     if (expanded) {
       setExpanded(false);
-      imageButtonRef.current?.focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (!dialogRef.current) return;
+        dialogRef.current.scrollTop = scrollBeforeZoom.current;
+        imageButtonRef.current?.focus({ preventScroll: true });
+      });
     } else onClose();
   };
   const [playing, setPlaying] = useState(() => !paused);
-  const gallery = project.gallery || [{ src: project.image, thumbnail: project.image, alt: project.alt, title: project.title }];
+  const gallery = project.gallery;
   const active = gallery[activeIndex];
 
   const selectImage = (index) => {
-    setActiveIndex((index + gallery.length) % gallery.length);
+    const next = (index + gallery.length) % gallery.length;
+    // The play button disappears when moving from an animation to a still.
+    if (!gallery[next].animated && document.activeElement?.classList.contains("gallery-play")) {
+      imageButtonRef.current?.focus({ preventScroll: true });
+    }
+    setActiveIndex(next);
     setPlaying(!paused);
   };
 
@@ -1081,14 +846,14 @@ function ProjectDialog({ project, onClose }) {
     const right = left + item.offsetWidth;
     if (left < strip.scrollLeft) strip.scrollTo({ left, behavior: "auto" });
     else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: right - strip.clientWidth, behavior: "auto" });
-  }, [activeIndex]);
+  }, [activeIndex, expanded]);
 
   return createPortal(
     <dialog
       ref={dialogRef}
       className={`project-dialog${expanded ? " project-dialog-expanded" : ""}`}
       aria-labelledby="project-dialog-title"
-      aria-describedby="project-dialog-description"
+      aria-describedby={expanded ? undefined : "project-dialog-description"}
       onCancel={(event) => { event.preventDefault(); closeViewer(); }}
       onPointerDown={(event) => { backdropPressed.current = event.target === event.currentTarget; }}
       onClick={(event) => {
@@ -1126,31 +891,63 @@ function ProjectDialog({ project, onClose }) {
         <button ref={closeButtonRef} type="button" className="dialog-close" onClick={closeViewer} aria-label={expanded ? "Close enlarged image" : "Close project details"} autoFocus><span aria-hidden="true">×</span></button>
       </header>
       <div className="project-dialog-body">
-        <div id="project-dialog-description" className="project-dialog-description">
-          {[].concat(project.detail).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
+        {!expanded && <>
+          <div className="dialog-tools">
+            <button type="button" aria-live="polite" onClick={copyLink}>
+              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m9 15 6-6m-4-2 3-3a5 5 0 0 1 7 7l-3 3m-5 3-3 3a5 5 0 0 1-7-7l3-3"/></svg>{linkState}
+            </button>
+            {Array.isArray(project.detail) && <button type="button" onClick={() => imageButtonRef.current.focus()}>Gallery ↓</button>}
+            {project.poster && <button type="button" onClick={() => dialogRef.current.querySelector(".project-documentation").scrollIntoView({block: "end"})}>Poster ↓</button>}
+          </div>
+          <div className="project-dialog-description" id="project-dialog-description">{Array.isArray(project.detail) ? project.detail[0] : project.detail}</div>
+        </>}
         {gallery.length > 0 && <section className="project-gallery" aria-label="Project gallery">
           <figure>
-            <button ref={imageButtonRef} type="button" className="gallery-stage" aria-label={expanded ? "Return to project gallery" : "Enlarge image"} onClick={() => { setExpanded(!expanded); closeButtonRef.current?.focus({ preventScroll: true }); }}>
-              <img className={active.crop ? "gallery-photo-cropped" : undefined} key={`${active.src}-${playing}`} src={active.animated && !playing ? active.poster : active.src} alt={active.alt} />
+            <button ref={imageButtonRef} type="button" className="gallery-stage" aria-label={(expanded ? "Return to project gallery" : "Enlarge image") + " — " + active.alt} onClick={() => {
+              if (expanded) return closeViewer();
+              scrollBeforeZoom.current = dialogRef.current.scrollTop;
+              dialogRef.current.scrollTop = 0;
+              setExpanded(true);
+              closeButtonRef.current?.focus({ preventScroll: true });
+            }}
+              onTouchStart={event => { touch.current = event.touches.length === 1 ? event.touches[0] : null; }}
+              onTouchEnd={event => {
+                const start = touch.current;
+                touch.current = null;
+                if (!start || gallery.length < 2) return;
+                const end = event.changedTouches[0];
+                const dx = start.clientX - end.clientX;
+                if (Math.abs(dx) > Math.max(45, 2 * Math.abs(start.clientY - end.clientY))) selectImage(activeIndex + Math.sign(dx));
+              }}>
+              <img key={`${active.src}-${playing}`} src={active.animated && !playing ? active.poster : active.src} alt={active.alt} />
               {!expanded && <span className="gallery-enlarge-hint">Enlarge ↗</span>}
             </button>
             <figcaption aria-live="polite" aria-atomic="true"><span>{active.title}{active.caption && <span className="gallery-caption">{active.caption}</span>}</span><span className="gallery-count">{activeIndex + 1} / {gallery.length}</span></figcaption>
           </figure>
+          {expanded && <a className="full-image-link" href={active.src} target="_blank" rel="noreferrer">Open original image ↗</a>}
           {gallery.length > 1 && <>
             <div className="gallery-controls">
               <button type="button" className="gallery-control" onClick={() => selectImage(activeIndex - 1)} aria-label="Previous image"><span aria-hidden="true">←</span> Previous</button>
               {active.animated && <button type="button" className="gallery-control gallery-play" onClick={() => setPlaying((value) => !value)}>{playing ? "Pause animation" : "Play animation"}</button>}
               <button type="button" className="gallery-control" onClick={() => selectImage(activeIndex + 1)} aria-label="Next image">Next <span aria-hidden="true">→</span></button>
             </div>
-            <div ref={thumbnailsRef} className="gallery-thumbnails" aria-label="Choose a gallery image">
+            {!expanded && <div ref={thumbnailsRef} className="gallery-thumbnails" aria-label="Choose a gallery image">
               {gallery.map((item, index) => <button key={item.src} type="button" className="gallery-thumbnail" aria-label={`Show image ${index + 1}: ${item.title}`} aria-current={index === activeIndex ? "true" : undefined} onClick={() => selectImage(index)}>
                 <img src={item.thumbnail} alt="" loading="lazy" />
                 {item.animated && <span>GIF</span>}
               </button>)}
-            </div>
+            </div>}
           </>}
         </section>}
+        {!expanded && <>
+          {Array.isArray(project.detail) && <div className="project-dialog-description">
+            {project.detail.slice(1).map((paragraph, i) => <div key={paragraph}>
+              <h3>{project.headings[i]}</h3>
+              <p>{paragraph}</p>
+            </div>)}
+          </div>}
+          <ul className="tag-list" aria-label="Project skills">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        </>}
         {project.poster && !expanded && <section className="project-documentation">
           <h3>Project Documentation</h3>
           <a href={project.poster.pdf} target="_blank" rel="noopener noreferrer">
@@ -1168,61 +965,82 @@ function ProjectDialog({ project, onClose }) {
   );
 }
 
+const filters = ["All", "Simulation", "Design", "Mechatronics", "Research"];
+
 function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [filter, setFilter] = useState("All");
+  const visible = projects.filter(project => filter === "All" || project.groups.includes(filter));
+
+  useEffect(() => {
+    function syncProject() {
+      const match = projects.find(project => location.hash === "#project-" + project.slug);
+      if (match) setFilter(current => current === "All" || match.groups.includes(current) ? current : "All");
+      setSelectedProject(match || null);
+    }
+    syncProject();
+    window.addEventListener("hashchange", syncProject);
+    return () => window.removeEventListener("hashchange", syncProject);
+  }, []);
+
+  function showProject(project) {
+    history.pushState({ project: project.slug }, "", "#project-" + project.slug);
+    setSelectedProject(project);
+  }
+
+  function closeProject() {
+    if (history.state?.project === selectedProject.slug) {
+      history.back();
+    } else {
+      history.replaceState(null, "", "#projects");
+      const card = document.getElementById("project-" + selectedProject.slug);
+      setSelectedProject(null);
+      requestAnimationFrame(() => {
+        card?.scrollIntoView({block: "center"});
+        card?.querySelector("button")?.focus({preventScroll: true});
+      });
+    }
+  }
+
   return (
-    <section id="projects" tabIndex={-1} className="section-shell border-t border-border">
-      <SectionIntro index="02" label="Selected Projects" title={<>Equations are only <span className="text-accent">the beginning.</span></>} copy="Projects across nonlinear finite element analysis, autonomous mechatronics, vehicle dynamics, machine design, propulsion, optical sensing, structural testing, materials selection, and precision fabrication." />
-      <div className="projects-grid mt-16">
-        {projects.filter((project) => !project.moreProject).map((project, index) => {
-          return (
-            <Reveal key={project.number} className="project-reveal" delay={(index % 2) * 70}>
-              <article className={`project-card${project.diagram ? " project-card-diagram" : ""}`}>
-                <div className="project-media">
-                  <img src={project.image} srcSet={project.imageSet} sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw" decoding="async" alt={project.alt} loading="lazy" style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined} />
-                  <span className="project-index">{project.number} / {String(projects.length).padStart(2, "0")}</span>
-                </div>
-                <div className="project-copy">
-                  <div>
-                    <p className="font-mono text-[.67rem] uppercase tracking-[.17em] text-accent">{project.eyebrow}</p>
-                    <h3 className="project-title">{project.title}</h3>
-                    <p className="mt-5 text-sm leading-7 text-muted sm:text-base">{project.description}</p>
-                    {project.metric && <p className="project-metric">{project.metric}</p>}
-                    <div className="mt-7 flex flex-wrap gap-2">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
-                  </div>
-                  <button onClick={() => setSelectedProject(project)} type="button" className="project-detail-button" aria-haspopup="dialog" aria-label={`View details: ${project.title}`}>View details<span aria-hidden="true">↗</span></button>
-                </div>
-              </article>
-            </Reveal>
-          );
-        })}
+    <section id="projects" tabIndex={-1} className="section-shell">
+      <SectionIntro index="02" title="Selected projects" />
+      <div className="filters">
+        <div role="group" aria-label="Filter projects">
+          {filters.map(name => <button type="button" key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
+        </div>
+        <span role="status">{visible.length} {visible.length === 1 ? "project" : "projects"}</span>
       </div>
-      <div className="more-projects">
-        <Reveal><h3 className="more-projects-heading">More Projects</h3></Reveal>
-        {projects.filter((project) => project.moreProject).map((project) => (
-          <Reveal key={project.number}>
-            <article className="project-card more-project-card">
-              <div>
-                <p className="font-mono text-[.67rem] uppercase tracking-[.17em] text-accent">{project.number} · {project.eyebrow}</p>
-                <h4 className="project-title">{project.title}</h4>
+      <div className="projects-grid">
+        {visible.map(project => (
+          <Reveal key={project.slug} className="project-reveal">
+            <article id={"project-" + project.slug} className={"project-card project-" + project.slug + (project.diagram ? " project-card-diagram" : "")}>
+              <div className="project-media">
+                <img src={project.image} srcSet={project.imageSet} sizes="(max-width: 740px) 100vw, (max-width: 1080px) 50vw, 33vw" decoding="async" alt={project.alt} loading="lazy" />
               </div>
-              <div className="more-project-copy">
-                <p className="text-sm leading-7 text-muted sm:text-base">{project.description}</p>
-                <div className="mt-7 flex flex-wrap gap-2">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
-                <button onClick={() => setSelectedProject(project)} type="button" className="project-detail-button" aria-haspopup="dialog" aria-label={`View details: ${project.title}`}>View details<span aria-hidden="true">↗</span></button>
+              <div className="project-copy">
+                <p className="project-category"><span>{project.number}</span>{project.eyebrow}</p>
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-summary">{project.description}</p>
+                <ul className="tag-list" aria-label="Key skills">
+                  {project.tags.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}
+                </ul>
+                <button onClick={() => showProject(project)} type="button" className="project-detail-button" aria-haspopup="dialog" aria-label={`View details: ${project.title}`}>
+                  View details <span aria-hidden="true">↗</span>
+                </button>
               </div>
             </article>
           </Reveal>
         ))}
       </div>
-      {selectedProject && <ProjectDialog key={selectedProject.number} project={selectedProject} onClose={() => setSelectedProject(null)} />}
+      {selectedProject && <ProjectDialog key={selectedProject.number} project={selectedProject} onClose={closeProject} />}
     </section>
   );
 }
 
 const skillGroups = [
   {
-    "icon": "⚡",
+    "icon": "M12 2 2.5 7.5v10L12 23l9.5-5.5v-10L12 2ZM2.5 7.5 12 13l9.5-5.5M12 13v10M12 2v11l-9.5 4.5M12 13l9.5 4.5",
     "title": "FEA & Simulation",
     "items": [
       "Abaqus/CAE (Standard)",
@@ -1235,12 +1053,13 @@ const skillGroups = [
     ]
   },
   {
-    "icon": "📐",
+    "icon": "M3 3v18h18L3 3Zm4 9v5h5l-5-5ZM3 8h2M3 12h2m-2 4h2",
     "title": "CAD & Mechanical Design",
     "items": [
       "SolidWorks (Part/Assembly/Drawing)",
       "Autodesk Inventor",
       "AutoCAD (2D Drafting)",
+      "Onshape",
       "Blender Mesh Processing",
       "Engineering Drawings",
       "Free-Body Diagrams",
@@ -1248,20 +1067,20 @@ const skillGroups = [
     ]
   },
   {
-    "icon": "💻",
+    "icon": "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
     "title": "Programming & Mechatronics",
     "items": [
       "MATLAB & Simulink",
-      "ODE45 Numerical Solver",
+      "MATLAB ode45 Solver",
       "Arduino C/C++",
-      "IMU & Ultrasonic Sensor Integration",
+      "IMU, Ultrasonic & Time-of-Flight Sensors",
       "Embedded Control Logic",
       "Basic Circuit Design & Wiring",
       "DC Motor Driver Integration"
     ]
   },
   {
-    "icon": "🛠️",
+    "icon": "M15 2.5a6 6 0 0 0-6.5 8L3 16a3.54 3.54 0 0 0 5 5l5.5-5.5a6 6 0 0 0 8-7L17 13l-5-1-1-5 4-4.5ZM6 18h.1",
     "title": "Manufacturing & Prototyping",
     "items": [
       "Manual Milling",
@@ -1275,7 +1094,7 @@ const skillGroups = [
     ]
   },
   {
-    "icon": "🌀",
+    "icon": "M2 12h4l3-9 5 18 3-9h5",
     "title": "Mechanical, Thermal & Aerospace Analysis",
     "items": [
       "Vehicle Dynamics & 4-DOF Suspension Modeling",
@@ -1290,7 +1109,7 @@ const skillGroups = [
     ]
   },
   {
-    "icon": "💡",
+    "icon": "M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M8 7a6 6 0 0 0 0 10m8-10a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16",
     "title": "Sensors & Laboratory",
     "items": [
       "Whispering Gallery Mode (WGM)",
@@ -1305,25 +1124,25 @@ const skillGroups = [
 
 function Stack() {
   return (
-    <section id="stack" tabIndex={-1} className="overflow-hidden border-t border-border py-24 sm:py-32">
-      <div className="section-shell !py-0">
-        <SectionIntro index="04" label="Technical Stack" title={<>Tools for thinking, <span className="text-accent">making, and validating.</span></>} />
+    <section id="stack" tabIndex={-1} className="stack-section">
+      <div className="frame">
+        <SectionIntro index="04" title="Technical skills" />
       </div>
-      <div className="mt-14 space-y-3">
+      <div className="belts">
         {stackRows.map((row, index) => (
           <div className="marquee" key={row.join("-")}>
             <div className={`marquee-track ${index % 2 ? "is-reverse" : ""}`}>
-              {[...row, ...row, ...row].map((item, itemIndex) => <span className="stack-item" aria-hidden={itemIndex >= row.length ? "true" : undefined} key={`${item}-${itemIndex}`}><i aria-hidden="true">{String(stackRows.slice(0, index).reduce((total, items) => total + items.length, 0) + (itemIndex % row.length) + 1).padStart(2, "0")}</i>{item}<b aria-hidden="true">×</b></span>)}
+              {Array(5).fill(row).flat().map((item, itemIndex) => <span className="stack-item" aria-hidden={itemIndex >= row.length ? "true" : undefined} key={`${item}-${itemIndex}`}><i aria-hidden="true">{String(stackRows.slice(0, index).reduce((total, items) => total + items.length, 0) + (itemIndex % row.length) + 1).padStart(2, "0")}</i>{item}<b aria-hidden="true">×</b></span>)}
             </div>
           </div>
         ))}
       </div>
-      <div className="section-shell skill-groups-shell">
+      <div className="frame skill-groups-shell">
         <div className="skill-groups">
           {skillGroups.map((group) => (
             <article className="skill-group" key={group.title}>
               <div className="skill-group-header">
-                <span className="skill-group-icon" aria-hidden="true">{group.icon}</span>
+                <svg aria-hidden="true" className="skill-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"><path d={group.icon}/></svg>
                 <h3>{group.title}</h3>
               </div>
               <ul className="skill-group-items">
@@ -1340,15 +1159,15 @@ function Stack() {
 function Experience() {
   return (
     <section id="experience" tabIndex={-1} className="section-shell border-t border-border">
-      <SectionIntro index="03" label="Experience & Education" title={<>Engineering experience. <span className="text-accent">Academic foundation.</span></>} />
-      <div className="mt-16 grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+      <SectionIntro index="03" title="Experience & education" />
+      <div className="experience-layout">
         <Reveal className="education-card">
           <p className="section-kicker"><img className="education-logo" src="images/nyit-logo.png" alt="New York Tech logo" />New York Institute of Technology</p>
           <h3 className="mt-8 font-display text-3xl font-semibold tracking-[-.04em]">B.S. Mechanical Engineering</h3>
           <p className="mt-2 text-accent">Minor in Mathematics</p>
           <dl className="education-details">
             <div><dt>Graduated</dt><dd>December 2026</dd></div>
-            <div><dt>CGPA</dt><dd>3.99 / 4.00</dd></div>
+            <div><dt>Cumulative GPA</dt><dd>3.99 / 4.00</dd></div>
             <div><dt>Honors</dt><dd>Presidential Honor List (8 of 8 semesters)</dd></div>
             <div><dt>Recognition</dt><dd>CoECS Dean's Recognition Scholarship (2024-2025 and 2026-2027) · T.K. Steele Scholarship</dd></div>
             <div><dt>Professional Organizations</dt><dd>American Society of Mechanical Engineers (ASME) · Society of Hispanic Professional Engineers (SHPE) · National Society of Black Engineers (NSBE)</dd></div>
@@ -1358,7 +1177,7 @@ function Experience() {
           {experiences.map((item, index) => (
             <Reveal key={`${item.role}-${item.place}`} delay={index * 55} className="timeline-item">
               <span className="timeline-dot" />
-              <p className="font-mono text-[.66rem] uppercase tracking-[.13em] text-accent">{item.date}</p>
+              <p className="timeline-date">{item.date}</p>
               <h3 className="mt-3 font-display text-xl font-semibold sm:text-2xl">{item.role}</h3>
               <p className="mt-1 text-sm font-medium text-foreground/70">{item.place}</p>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">{item.copy}</p>
@@ -1372,20 +1191,22 @@ function Experience() {
 
 function Contact() {
   const links = [
-    { index: "01", label: "Email", value: "ae.shariful@gmail.com", href: "mailto:ae.shariful@gmail.com" },
-    { index: "02", label: "LinkedIn", value: "linkedin.com/in/sharifulalam1", href: "https://www.linkedin.com/in/sharifulalam1" },
-    { index: "03", label: "Phone", value: "+1 516 808 3987", href: "tel:+15168083987" },
-    { index: "04", label: "Location", value: "Jamaica, New York", href: "https://www.google.com/maps/search/?api=1&query=Jamaica%2C+NY" }
+    { label: "Email", value: "ae.shariful@gmail.com", href: "mailto:ae.shariful@gmail.com" },
+    { label: "LinkedIn", value: "linkedin.com/in/sharifulalam1", href: "https://www.linkedin.com/in/sharifulalam1" },
+    { label: "Phone", value: "+1 516 808 3987", href: "tel:+15168083987" },
+    { label: "Location", value: "Jamaica, New York", href: "https://www.google.com/maps/search/?api=1&query=Jamaica%2C+NY" }
   ];
   return (
-    <section id="contact" tabIndex={-1} className="section-shell contact-section border-t border-border">
-      <Reveal>
-        <p className="section-kicker"><span>05</span>Contact</p>
-        <h2 className="contact-heading">Let’s build something<br /><span>that holds.</span></h2>
-        <p className="mt-8 max-w-2xl text-base leading-8 text-muted">I’m interested in mechanical design, simulation, aerospace, thermal systems, R&amp;D, and engineering roles where analysis has a direct line to better physical systems.</p>
-      </Reveal>
-      <div className="contact-grid">
-        {links.map((link, index) => <Reveal key={link.label} delay={index * 65}><a className="contact-link" href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"><span>{link.label}</span><strong>{link.value}</strong><i>↗</i></a></Reveal>)}
+    <section id="contact" tabIndex={-1} className="section-shell">
+      <SectionIntro index="05" title="Get in touch" />
+      <div className="contact-layout">
+        <div>
+          <p>I’m looking for mechanical engineering roles in design, simulation, thermal systems, manufacturing, and R&amp;D.</p>
+          <a className="inline-link" href="resume/Shariful-Alam-Resume.pdf" target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className="contact-links">
+          {links.map(link => <a key={link.label} href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"><span>{link.label}</span><strong>{link.value}</strong><i aria-hidden="true">↗</i></a>)}
+        </div>
       </div>
     </section>
   );
@@ -1393,11 +1214,11 @@ function Contact() {
 
 function Footer({ motionPaused, onToggleMotion }) {
   return (
-    <footer className="border-t border-border px-5 py-8 sm:px-8">
-      <div className="footer-content mx-auto max-w-7xl font-mono text-[.65rem] uppercase tracking-[.12em] text-muted">
-        <a href="#top" className="font-display text-lg font-bold normal-case tracking-[-.04em] text-foreground">SA<span className="text-accent">.</span></a>
-        <div className="footer-rights"><p>All Rights Reserved</p><button type="button" className="motion-toggle" aria-pressed={motionPaused} onClick={onToggleMotion}>{motionPaused ? "Resume motion" : "Pause motion"}</button></div>
-        <p className="footer-credit">Designed &amp; built by Shariful Alam · 2026</p>
+    <footer>
+      <div className="footer-content frame">
+        <a href="#top" aria-label="Back to top">Back to top <span aria-hidden="true">↑</span></a>
+        <p>© 2026 Shariful Alam · All Rights Reserved</p>
+        <button type="button" className="motion-toggle" aria-pressed={motionPaused} onClick={onToggleMotion}>{motionPaused ? "Resume motion" : "Pause motion"}</button>
       </div>
     </footer>
   );
@@ -1416,7 +1237,44 @@ export function App() {
     preference.addEventListener("change", update);
     return () => preference.removeEventListener("change", update);
   }, []);
-  return <MotionContext.Provider value={motionPaused}><SmoothScroll /><a className="skip-link" href="#main-content">Skip to content</a><div className="noise" /><Navbar /><main id="main-content" tabIndex={-1}><Hero /><About /><Projects /><Experience /><Stack /><Contact /></main><Footer motionPaused={motionPaused} onToggleMotion={() => setMotionPaused((value) => !value)} /></MotionContext.Provider>;
+  useEffect(() => {
+    // The prerendered page gains controls after hydration, shifting deep links.
+    const id = location.hash.slice(1);
+    if (!navSections.some(section => section.id === id)) return;
+    const target = document.getElementById(id);
+    let cancelled = false;
+    const align = () => {
+      if (!cancelled && location.hash === "#" + id) window.scrollTo(0, scrollTargetFor(target));
+    };
+    const events = ["pointerdown", "touchstart", "wheel", "keydown", "hashchange"];
+    const cancel = () => {
+      cancelled = true;
+      events.forEach(type => window.removeEventListener(type, cancel));
+    };
+    events.forEach(type => window.addEventListener(type, cancel, { passive: true }));
+    requestAnimationFrame(align);
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      align();
+      cancel();
+    }));
+    return cancel;
+  }, []);
+  return (
+    <MotionContext.Provider value={motionPaused}>
+      <SmoothScroll />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <About />
+        <Projects />
+        <Experience />
+        <Stack />
+        <Contact />
+      </main>
+      <Footer motionPaused={motionPaused} onToggleMotion={() => setMotionPaused((value) => !value)} />
+    </MotionContext.Provider>
+  );
 }
 
 if (typeof document !== "undefined") {

@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 
 // Exercise the actual scrolling controller without loading React or a browser.
 const source = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
-const controller = source.slice(source.indexOf("function scrollTargetFor("), source.indexOf("function ParticleField("));
+const controller = source.slice(source.indexOf("function scrollTargetFor("), source.indexOf("function Reveal("));
 
 function setup(reduced = false, paused = false) {
   function events() {
@@ -116,7 +116,8 @@ test("horizontal gestures, zooming, and nested scrolling remain native", () => {
 test("wheel input takes over from the visible position during an anchor jump", () => {
   const page = setup();
   page.click("#projects");
-  page.wheel({ deltaY: 200 }); page.settle();
+  assert.equal(page.wheel({ deltaY: 200 }).defaultPrevented, false);
+  page.window.scrollTo(0, 200); page.settle();
   assert.equal(page.window.scrollY, 200);
   assert.equal(page.sections.projects.focused, undefined);
 });
@@ -130,8 +131,8 @@ test("an open project dialog stops page easing and leaves wheel input native", (
   assert.equal(page.wheel().defaultPrevented, false);
   assert.equal(page.window.scrollY, 0);
   page.document.dialogOpen = false;
-  page.wheel(); page.settle();
-  assert.equal(page.window.scrollY, 200);
+  assert.equal(page.wheel().defaultPrevented, false);
+  assert.equal(page.frames.size, 0);
 });
 
 test("reduced motion uses immediate links and native wheel scrolling, including preference changes", () => {
@@ -147,14 +148,13 @@ test("reduced motion uses immediate links and native wheel scrolling, including 
   assert.equal(page.frames.size, 0);
 });
 
-test("wheel easing survives changes in document height and cleans up on unmount", () => {
+test("section navigation survives changes in document height and cleans up on unmount", () => {
   const page = setup();
-  assert.ok(page.wheel({ deltaY: 900 }).defaultPrevented);
+  page.click("#projects");
   page.root.scrollHeight = 1000;
   page.settle();
   assert.equal(page.window.scrollY, 200);
-  page.wheel({ deltaY: -1, deltaMode: 1 }); page.settle();
-  assert.equal(page.window.scrollY, 184);
+  assert.equal(page.wheel({deltaY: -1, deltaMode: 1}).defaultPrevented, false);
   page.click("#projects");
   page.cleanup();
   assert.equal(page.frames.size, 0);
