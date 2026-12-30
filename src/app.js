@@ -974,6 +974,8 @@ function ProjectDialog({ project, onClose }) {
   useEffect(() => {
     const dialog = dialogRef.current;
     const opener = document.activeElement;
+    const returnHash = history.state?.returnHash;
+    const returnY = window.scrollY;
     const root = document.documentElement;
     const oldRootOverflow = root.style.overflow;
     const oldBodyOverflow = document.body.style.overflow;
@@ -986,6 +988,8 @@ function ProjectDialog({ project, onClose }) {
       root.style.overflow = oldRootOverflow;
       document.body.style.overflow = oldBodyOverflow;
       if (opener?.isConnected) opener.focus({ preventScroll: true });
+      // Back can align the section fragment instead of keeping the card in view.
+      if (location.hash === returnHash) window.scrollTo(0, returnY);
     };
   }, []);
 
@@ -1135,7 +1139,7 @@ function Projects() {
   }, []);
 
   function showProject(project) {
-    history.pushState({ project: project.slug }, "", "#project-" + project.slug);
+    history.pushState({ project: project.slug, returnHash: location.hash }, "", "#project-" + project.slug);
     setSelectedProject(project);
   }
 
