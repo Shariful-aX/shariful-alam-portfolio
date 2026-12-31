@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Script } from "node:vm";
@@ -31,6 +31,11 @@ for (const asset of [...assets, "favicon.svg", "og-shariful-alam.png"]) {
   const file = await readFile(resolve(root, "dist", asset));
   if (!file.length) throw new Error(`Empty portfolio asset: ${asset}`);
   if (asset.endsWith(".pdf") && file.toString("ascii", 0, 5) !== "%PDF-") throw new Error(`Invalid PDF: ${asset}`);
+  if (asset.endsWith(".mp4") && file.toString("ascii", 4, 8) !== "ftyp") throw new Error(`Invalid MP4: ${asset}`);
+}
+const images = await readdir(resolve(root, "dist/images"));
+if (images.includes("countershaft-analysis.png") || content.includes("countershaft-analysis.png")) {
+  throw new Error("Publish the countershaft loading diagram without the calculation sheet.");
 }
 for (const match of builtApp.matchAll(/images\/covers\/[\w.-]+\.webp/g)) await readFile(resolve(root, "dist", match[0]));
 for (const id of ["top", "about", "projects", "stack", "experience", "contact", "main-content"]) {
