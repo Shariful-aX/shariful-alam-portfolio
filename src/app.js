@@ -415,10 +415,15 @@ const projects = [
     slug: "bone-screw",
     groups: ["Simulation", "Research"],
     number: "01",
-    title: "Finite Element Analysis of Bone Screw Pullout",
+    title: "High-Resolution Finite Element Analysis of Bone Screw Pullout",
     eyebrow: "Biomechanics · NSF Research",
-    description: "I compared strain around screw threads in models of trabecular bone with and without a cortical shell under axial pullout loading.",
-    detail: "I generated stochastic Voronoi models of trabecular bone in MATLAB and Blender, then built tetrahedral meshes in Altair HyperMesh. In Abaqus/Standard, I defined material properties, frictional contact, and displacement-controlled screw pullout. I reviewed force–displacement curves and strain fields to investigate how bone structure and screw geometry affect fixation and to identify mesh and convergence issues.",
+    description: "Compared bone strain, screw stress, and pullout stiffness across high-resolution models of trabecular bone with and without a cortical shell. Examined maximum principal strain and maximum von Mises stress in the bone around the threads.",
+    headings: ["Geometry, meshing, and contact", "Comparing fixation and local loading"],
+    detail: [
+      "Developed high-resolution nonlinear finite element models to study how trabecular porosity, the presence of a cortical shell, and screw geometry influence fixation during axial pullout. The models capture the irregular network of bone surrounding individual screw threads.",
+      "Generated stochastic Voronoi geometries in MATLAB, processed the bone surfaces in Blender, and built tetrahedral meshes in Altair HyperMesh. Defined material properties, boundary conditions, and frictional contact in Abaqus/CAE, then ran displacement-controlled pullout simulations with Abaqus/Standard. Reviewed mesh quality and contact behavior to troubleshoot convergence problems.",
+      "Compared pullout stiffness using the slope of each force–displacement curve. Examined screw stress across models and tracked axial strain, maximum principal strain, and maximum von Mises stress in the surrounding bone. The field plots show how the load spreads from the threads into the surrounding trabeculae, while the curves describe the response of the whole bone–screw assembly."
+    ],
     tags: ["Abaqus/Standard", "HyperMesh", "MATLAB", "Blender"],
     image: "images/bone-screw-mesh-composite-v2.png",
     alt: "Side-by-side high-resolution bone-screw finite element models",
@@ -430,16 +435,16 @@ const projects = [
     number: "02",
     title: "Wearable Obstacle Detection & Feedback System",
     eyebrow: "Senior Design · Assistive Technology",
-    description: "I led a team of four that built a headband for people with visual impairments. Its obstacle and drop-off alerts worked as expected in 21 controlled tests.",
+    description: "Led a four-person team that built a headband for people with visual impairments. Two time-of-flight sensors trigger directional vibrations for obstacles and a combined vibration and sound alert for potential drop-offs. The prototype responded as expected in 21 controlled tests.",
     headings: ["Directional feedback", "Drop-off detection", "Mechanical design", "Testing and limitations"],
     detail: [
       "Led a four-person team in the design, development, and testing of a hands-free obstacle detection system for people with visual impairments. The device is designed to supplement traditional mobility aids by providing directional vibration alerts for obstacles ahead and combined vibration and audible alerts for potential drop-offs.",
       "The system uses two time-of-flight (ToF) distance sensors connected to an Arduino Nano ESP32 microcontroller. The forward-facing sensor divides its field of view into 64 detection zones, which are grouped into left, center and right regions. Three vibration motors mounted on the headband indicate the direction of an obstacle. The vibration changes from intermittent to continuous as the wearer moves closer to it.",
       "A second sensor faces downward to detect changes in ground level. Its mounting angle can be adjusted from 20° to 60° in five positions to accommodate different user heights. A calibration button establishes the normal distance to the ground, allowing the system to identify potential drop-offs and alert the wearer through vibration and sound.",
-      "The mechanical design includes a custom adjustable sensor mount, a rear electronics enclosure, a removable battery holder with a sliding lock, and individual vibration motor housings. Several 3D-printed prototypes were developed and tested to improve the adjustment mechanism, component fit, sensor clearance and ease of assembly.",
-      "The completed prototype was tested in a hallway and at a stair landing. It produced the expected responses across 21 controlled test conditions covering obstacle distance, direction and ground-level changes. Testing also revealed limitations related to head movement and multiple obstacles, identifying areas for further development."
+      "The mechanical design includes a custom adjustable sensor mount, a rear electronics enclosure, a removable battery holder with a sliding lock, and individual vibration motor housings. When the two printed pins on the adjustment knob broke, we replaced them with a matching rim and groove. The revised mechanism held all five angles. We also narrowed the battery cradle from 68.0 to 65.2 mm to keep the holder from shifting and extended the front enclosure to clear the sensor’s field of view.",
+      "In a hallway and at a stair landing, the prototype responded as expected in all 21 controlled conditions, covering 10 forward distances, three obstacle directions, and eight ground readings. Looking up or facing several obstacles at once sometimes triggered unexpected alerts outside those checks."
     ],
-    tags: ["SolidWorks", "Onshape", "Arduino C++", "Mechanical Design", "3D Printing", "Embedded Systems", "Sensor Integration", "Prototype Testing"],
+    tags: ["SolidWorks CAD", "Onshape CAD", "Arduino C++", "3D Printing", "Mechanical Design", "Embedded Systems", "Sensor Integration", "Prototype Testing"],
     image: "images/headband/prototype.png",
     alt: headbandGallery[0].alt,
     gallery: headbandGallery,
@@ -454,10 +459,15 @@ const projects = [
     slug: "vehicle",
     groups: ["Design", "Mechatronics"],
     number: "03",
-    title: "Autonomous Vehicle with IMU Guidance",
-    eyebrow: "Mechatronics",
-    description: "A servo-mounted ultrasonic sensor scans the path ahead. The vehicle uses inertial guidance and differential drive to avoid obstacles or follow a person indoors.",
-    detail: "I designed the vehicle assembly in SolidWorks and integrated a 3D-printed chassis, motor drivers, and an Arduino controller. A servo turns the ultrasonic sensor to scan for obstacles. The controller uses distance readings and input from an inertial measurement unit (IMU) to steer by varying the wheel speeds. The vehicle can switch between obstacle avoidance and person following.",
+    title: "Autonomous Multi-Mode Vehicle with IMU Guidance & Servo Ultrasonic Turret",
+    eyebrow: "Mechatronics System Design",
+    description: "Designed and built a 3D-printed vehicle that switches between obstacle avoidance and person following. Integrated inertial guidance, a servo-mounted ultrasonic sensor, and differential drive to steer indoors.",
+    headings: ["Mechanical and electrical integration", "Obstacle avoidance logic"],
+    detail: [
+      "Developed a mobile robot around two navigation modes. In obstacle avoidance mode, the vehicle slows down as it approaches an object and scans to either side before turning. In following mode, it uses distance feedback to track a person ahead.",
+      "Modeled the assembly in SolidWorks, fabricated the 3D-printed chassis, and integrated the motor drivers, Arduino controller, and inertial measurement unit (IMU). Mounting the ultrasonic sensor on a servo lets the vehicle compare paths without turning the entire chassis.",
+      "Programmed the controller in Arduino C++ to use normal forward speed beyond 30 cm and 70% speed between 20 and 30 cm. At closer range, the vehicle stops and measures left and right clearance. If both sides are blocked, it reverses at 60% speed for one second. The controller steers by varying the wheel speeds on opposite sides."
+    ],
     tags: ["Arduino C++", "SolidWorks", "3D printing", "IMU integration", "Ultrasonic sensing", "Servo control", "Differential drive", "Circuit design"],
     image: "images/autonomous-robot.jpg",
     alt: "Student-built autonomous differential-drive robotic vehicle",
@@ -468,10 +478,15 @@ const projects = [
     groups: ["Simulation"],
     number: "04",
     diagram: true,
-    title: "Turboprop Performance & Flight Envelope",
+    title: "Turboprop Engine Performance and Flight Envelope Analysis",
     eyebrow: "Aerospace Propulsion",
-    description: "I mapped thrust, power, fuel consumption, and efficiency against airspeed and altitude to compare operating points across the flight envelope.",
-    detail: "I modeled the turboprop Brayton cycle in MATLAB and evaluated the engine at combinations of flight speed and altitude within the flight envelope. I plotted thrust, shaft power, and equivalent brake-specific fuel consumption (EBSFC) alongside thermal, propulsive, and overall efficiency to compare how they change with flight conditions.",
+    description: "Modeled a turboprop engine in MATLAB and mapped thrust, shaft power, fuel consumption, and efficiency across the flight envelope. Compared how performance changed with airspeed and altitude up to 10,000 m.",
+    headings: ["Performance maps", "Interpreting the results"],
+    detail: [
+      "Linked a thermodynamic model of the turboprop’s Brayton cycle to a flight envelope. The envelope defines which combinations of airspeed and altitude to evaluate, so the same operating limits apply to every performance map.",
+      "Calculated thrust, shaft power, and equivalent brake-specific fuel consumption (EBSFC) at each operating point. Plotted thermal, propulsive, and overall efficiency separately to distinguish how the engine converts fuel energy into work from how the propeller converts that work into thrust.",
+      "The model predicted overall efficiencies of roughly 24% to 32%. At a given altitude, overall efficiency generally increased and EBSFC decreased toward the higher-speed edge of the modeled envelope."
+    ],
     tags: ["MATLAB", "Brayton cycle", "Efficiency mapping", "Thermodynamics", "Flight envelope"],
     image: "images/combined-engine-performance.png",
     alt: "Combined turboprop thrust, power, fuel consumption, and efficiency plots",
@@ -483,8 +498,13 @@ const projects = [
     number: "05",
     title: "Aluminum C-Clamp Fabrication & Manual Machining",
     eyebrow: "Manufacturing & Prototyping",
-    description: "Working from engineering drawings, I machined the frame, cut the screw threads on a lathe, and checked dimensions and fit during assembly.",
-    detail: "I used engineering drawings to machine an aluminum C-clamp from raw stock. I milled, drilled, and tapped the frame, cut threads on a lathe, and checked the dimensions and fit of the parts during assembly. I observed the instructor program and operate the CNC machine. The finished frame features laser engraving.",
+    description: "Fabricated a working aluminum C-clamp from raw stock using engineering drawings. Milled, drilled, and tapped the frame, cut the screw threads on a lathe, and checked dimensions and fit during assembly.",
+    headings: ["Machining and inspection", "Finishing and CNC exposure"],
+    detail: [
+      "Manufactured and assembled a functional C-clamp from aluminum stock. The frame and screw had to fit together accurately enough for the screw to travel through the tapped hole and bear against the opposing jaw.",
+      "Used the engineering drawings to plan the machining sequence, mill the frame, locate the hole, and drill and tap it for the screw. Cut the mating threads on an engine lathe and checked part dimensions and thread fit as the assembly came together.",
+      "The finished frame carries a laser-engraved inscription. The project also included a demonstration of the CNC workflow, with the instructor programming and operating the machine."
+    ],
     tags: ["Manual milling", "Lathe threading", "Inspection", "Engineering drawings", "Drilling & tapping", "Assembly", "CNC workflow exposure"],
     image: "images/c-clamp-gallery/1.png",
     alt: "Completed machined and laser-engraved aluminum C-clamp held in hand",
@@ -495,10 +515,15 @@ const projects = [
     groups: ["Simulation"],
     number: "06",
     diagram: true,
-    title: "Half-Car Suspension & Ride Comfort",
+    title: "Half-Car Suspension Dynamics Modeling & Ride Comfort Optimization",
     eyebrow: "Systems Dynamics",
-    description: "I varied spring stiffness and damping in a four-degree-of-freedom model to compare wheel motion, body bounce, and pitch over a road bump.",
-    detail: "I built a half-car model using nominal Tesla Model 3 parameters. Its four degrees of freedom describe the vertical motion of both wheels, body bounce, and pitch. I derived the equations from free-body diagrams, wrote them in state-space form, and simulated the response to a road bump in MATLAB and Simulink using ode45. I compared baseline and tuned responses to evaluate how stiffness and damping affect ride comfort.",
+    description: "Built a four-degree-of-freedom suspension model in MATLAB and Simulink. Tuned spring stiffness and damping, then compared front and rear wheel motion, body bounce, and pitch as the vehicle crossed a road bump.",
+    headings: ["From free-body diagrams to simulation", "Ride comfort comparison"],
+    detail: [
+      "Modeled a half-car suspension using nominal Tesla Model 3 parameters. The four degrees of freedom describe vertical motion at the front and rear wheels, vertical motion of the chassis, and chassis pitch. This captures how the body responds as each axle encounters the same bump at a different time.",
+      "Derived the coupled equations of motion from free-body diagrams, expressed them in state-space form, and simulated the transient response with MATLAB, Simulink, and the ode45 solver. The road input was a curved bump 1.2 m long and 0.25 m high.",
+      "Varied spring stiffness and damping and compared the baseline and tuned responses under the same road input. The plots track wheel and chassis displacement and velocity, along with pitch angle and pitch rate, to show how quickly each motion settles after the rear wheels clear the bump."
+    ],
     tags: ["MATLAB", "Simulink", "State-space modeling", "Vibrations", "System dynamics", "ode45", "Ride comfort"],
     image: "images/suspension-overview.png",
     alt: "Half-car suspension overview with vehicle, dynamics model, road bump, and response plots",
@@ -508,10 +533,15 @@ const projects = [
     slug: "optical-sensor",
     groups: ["Research", "Simulation", "Design"],
     number: "07",
-    title: "Optical Wall Shear Stress Sensor",
+    title: "Optical Whispering Gallery Mode (WGM) Wall Shear Stress Sensor",
     eyebrow: "Optical Sensing · UREP Research",
-    description: "A stiff membrane limited the sensor’s response. I helped enlarge and reposition it to transfer more motion to a silicone microsphere. We did not measure the change in sensitivity during this phase.",
-    detail: "In this sensor, a floating element responds to fluid flow. A beam transmits motion to a PDMS microsphere, where a shift in whispering gallery mode resonance provides the optical signal. I enlarged the membrane and moved it between the brass plate and the supporting ring to allow greater deflection. I modeled the revised assembly in SolidWorks and helped fabricate the microspheres and assemble the sensor. Experimental validation was outside the scope of this phase.",
+    description: "Redesigned the membrane of an optical wall shear stress sensor to allow greater deflection. Used SolidWorks and structural simulation to study the assembly, then helped fabricate PDMS microspheres and assemble the sensor.",
+    headings: ["Membrane redesign", "Fabrication and next steps"],
+    detail: [
+      "Investigated a wall shear stress sensor that converts flow-induced motion into an optical signal. A floating element moves under shear, and a beam transfers that motion to a polydimethylsiloxane (PDMS) microsphere. Deformation shifts the sphere’s whispering gallery mode resonance.",
+      "The original membrane was too stiff to transfer much motion to the sensing element. Enlarged the membrane and repositioned it between the brass plate and the supporting ring. Modeled the revised assembly in SolidWorks and used structural simulation to examine its deformation.",
+      "Helped fabricate the polymer microspheres and assemble the physical sensor. The next step would be to measure the change in sensitivity under controlled flow conditions. Experimental validation remained outside this phase of the research."
+    ],
     tags: ["SolidWorks", "Structural FEA", "Optical sensing", "Whispering gallery modes", "PDMS microspheres", "Sensor assembly"],
     image: "images/wgm-gallery/cover.png",
     alt: "Optical wall shear stress sensor assembly with microsphere sensing element",
@@ -521,10 +551,15 @@ const projects = [
     slug: "bridge",
     groups: ["Design", "Simulation"],
     number: "08",
-    title: "Howe Truss Paper Bridge",
+    title: "High-Efficiency Howe Truss Paper Bridge",
     eyebrow: "Structural Design & Testing",
-    description: "I used a truss simulation to select a 2:1 span-to-height ratio and reinforced the compression members with thicker rolls of paper. The bridge supported the highest load tested in the class.",
-    detail: "I modeled a modified Howe truss to distribute axial forces more evenly while keeping the paper bridge light. I used a 2:1 span-to-height ratio, thicker rolls for members in compression, and papier-mâché joints. The bridge supported the highest load tested in the class. Rope contact and load placement affected local deformation, and the test setup limited how much weight we could apply. The ultimate capacity remains unknown.",
+    description: "Designed and built a lightweight Howe truss from rolled paper. Used simulated member forces to choose a 2:1 span-to-height ratio and reinforce the members in compression. The bridge supported the highest load tested in the class.",
+    headings: ["Design and fabrication", "Load testing"],
+    detail: [
+      "Designed a modified Howe truss to carry as much load as possible for the weight of the paper structure. Compared the distribution of axial forces across the truss to decide where extra material would be most useful.",
+      "Selected a 2:1 span-to-height ratio based on the truss simulations. Used thicker rolls of paper for compression members to resist buckling and joined the members with papier-mâché. The completed bridge combined two truss sides into a single load-bearing structure.",
+      "The bridge carried the highest load tested in the class. Rope contact and load placement affected local deformation, and the test setup limited the weight that could be applied. The maximum tested load therefore represents a lower bound on the bridge’s capacity."
+    ],
     tags: ["Inventor", "Truss analysis", "Load testing", "Statics & mechanics", "Fabrication"],
     image: "images/bridge-gallery/cover.png",
     alt: "Completed modified Howe truss paper bridge",
@@ -534,10 +569,15 @@ const projects = [
     slug: "wind-turbine",
     groups: ["Design"],
     number: "09",
-    title: "Wind Turbine Blade Material Selection",
+    title: "Wind Turbine Blade Material Selection Using Ashby Methodology",
     eyebrow: "Materials Selection",
-    description: "I screened materials against a density limit of 1,800 kg/m³ and compared fatigue strength at 10⁷ cycles. Carbon fiber composites ranked highest under the selected criteria, with cost a key tradeoff.",
-    detail: "I compared materials reported in the literature with an independent Ashby screening in Ansys GRANTA EduPack. I screened metals, ceramics, and composites for specific strength, fracture toughness, density, and resistance to water. I then compared carbon and glass fiber composites with magnesium alloys on fatigue strength, thermal behavior, and cost. Both approaches favored carbon fiber reinforced polymer under the selected criteria, though cost and manufacturing constraints remained important.",
+    description: "Screened blade materials in Ansys GRANTA EduPack using Ashby charts, a density limit of 1,800 kg/m³, and fatigue strength at 10⁷ cycles. Carbon fiber composites ranked highest under the selected criteria, with cost a key tradeoff.",
+    headings: ["Screening and shortlisting", "Selection and tradeoffs"],
+    detail: [
+      "Compared two approaches to selecting wind turbine blade materials. A literature review identified candidate materials and their practical limitations. An independent Ashby analysis in Ansys GRANTA EduPack screened material families against mechanical and environmental requirements, with IEC 61400 providing design context.",
+      "Compared metals, ceramics, and composites using strength-to-weight ratio and fracture toughness. Applied a density ceiling of 1,800 kg/m³ and a water resistance requirement. Compared carbon and glass fiber reinforced polymers with magnesium alloys on fatigue strength at 10⁷ cycles, thermal expansion, service temperature, and cost.",
+      "Both approaches favored carbon fiber reinforced polymer (CFRP) for the selected criteria. Its strength relative to its weight made it attractive for a lightweight blade, while material cost, brittleness, manufacturing constraints, and environmental impact remained important design considerations."
+    ],
     tags: ["GRANTA EduPack", "Ashby charts", "Composites", "Fatigue analysis", "Materials selection", "IEC 61400 design context"],
     image: "images/wind-turbine-blade.jpg",
     alt: "Wind turbine rotor and blades viewed from below",
@@ -547,14 +587,19 @@ const projects = [
     slug: "countershaft",
     groups: ["Design"],
     number: "10",
-    title: "Countershaft Sizing & Fatigue Analysis",
+    title: "Countershaft Design & DE-Soderberg Fatigue Analysis",
     eyebrow: "Machine Element Design",
-    description: "I used belt loads and bearing reactions to locate the critical section of an AISI 1050 steel shaft. I sized it for combined bending and torsion with a safety factor of three.",
-    detail: "I started with the 300 N and 50 N belt tensions on a 320 mm pulley. Their difference acting at a 160 mm radius gave a transmitted torque of 40 N·m. I resolved bearing reactions and bending moments to find the critical shaft section. I then applied the DE-Soderberg criterion to alternating bending and steady torsion, accounting for stress concentrations, notch sensitivity, and the corrected endurance limit of hot-rolled AISI 1050 steel.",
+    description: "Analyzed a two-pulley countershaft under combined bending and torsion. Applied the DE-Soderberg fatigue criterion to determine the minimum shaft diameter for infinite-life design with a factor of safety of three.",
+    headings: ["Fatigue design"],
+    detail: [
+      "Analyzed a two-pulley countershaft by resolving belt forces and bearing reactions, determining the bending moments and transmitted torque, and identifying the critical shaft section.",
+      "Combined alternating bending and steady torsion for a shaft made from hot-rolled AISI 1050 steel. Accounted for stress concentrations, notch sensitivity, and the corrected endurance limit. Applied the distortion energy–Soderberg (DE-Soderberg) criterion with a factor of safety of three to determine the minimum shaft diameter for infinite-life design."
+    ],
     tags: ["Fatigue analysis", "DE-Soderberg", "Shaft design", "Notch sensitivity", "Bending & torsion", "AISI 1050 steel"],
-    image: "images/countershaft-analysis.png",
-    alt: "Pulley forces and torque calculations for a two-pulley countershaft",
-    gallery: [{ src: "images/countershaft-analysis.png", title: "Pulley loads and torque balance", alt: "Shaft loading diagram and calculation of the 40 N·m torque transmitted between the pulleys" }]
+    diagram: true,
+    image: "images/countershaft-diagram.png",
+    alt: "Belt forces, pulley diameters, and bearing positions on the countershaft",
+    gallery: [{ src: "images/countershaft-diagram.png", title: "Countershaft loading diagram", alt: "Two pulleys on a shaft between bearings, with belt forces and dimensions in millimeters" }]
   }
 ];
 
@@ -565,8 +610,8 @@ const stackRows = [
 ];
 
 const experiences = [
-  { role: "Biomechanics Research Assistant", place: "New York Institute of Technology · Dr. Wei Zeng", date: "May 2026 — Present · Old Westbury, NY · On-Site", copy: "Study how bone porosity, the cortical shell, and screw geometry affect implant fixation in NSF-funded research. Build nonlinear pullout models in Abaqus/Standard and analyze force–displacement curves and strain fields. Investigate mesh quality and contact behavior when a simulation fails to converge." },
-  { role: "Optical Sensor Research Assistant", place: "NYIT · Dr. Tindaro Ioppolo · Undergraduate Research and Entrepreneurship Program (UREP)", date: "Sep 2025 — Apr 2026 · Old Westbury, NY · On-Site", copy: "Redesigned the membrane of an optical wall shear stress sensor in SolidWorks to allow greater deflection. Used structural simulation to examine the new geometry and helped fabricate PDMS microspheres and assemble the sensor for future testing." },
+  { role: "Biomechanics Research Assistant", place: "New York Institute of Technology · Dr. Wei Zeng", date: "May 2026 — Present · Old Westbury, NY · On-Site", copy: "Investigate how trabecular porosity, cortical shells, and screw geometry affect implant fixation in NSF-funded research. Generate bone geometries in MATLAB and Blender, prepare tetrahedral meshes in HyperMesh, and run nonlinear contact analyses in Abaqus/Standard. Compare bone strain, screw stress, and pullout stiffness across models, including maximum principal strain and maximum von Mises stress in the bone. Use biomechanics literature to guide modeling assumptions and investigate mesh quality and convergence." },
+  { role: "Optical Sensor Research Assistant", place: "NYIT · Dr. Tindaro Ioppolo · Undergraduate Research and Entrepreneurship Program (UREP)", date: "Sep 2025 — Apr 2026 · Old Westbury, NY · On-Site", copy: "Worked on an optical sensor that measures wall shear stress through changes in the resonance of a PDMS microsphere. Redesigned the membrane in SolidWorks to reduce stiffness and transfer more of the floating element’s motion to the microsphere. Used structural simulation to assess deformation, helped fabricate the microspheres, and assembled sensor components for future testing." },
   { role: "Peer Tutor", place: "NYIT Office of Academic Success and Enrichment", date: "Mar 2024 — Dec 2026 · Old Westbury, NY · Hybrid", copy: "Supported approximately 15 undergraduates in manufacturing, thermodynamics, CAD, MATLAB, physics, and circuits across two to three tutoring sessions per week. Guided students through engineering problems step by step and helped them use engineering software for coursework. Tracked individual progress and adjusted sessions to address recurring difficulties." },
   { role: "Mathematics Tutor", place: "NYIT Math Resource Center", date: "Oct 2025 — Dec 2026 · Old Westbury, NY · On-Site", copy: "Provided tutoring in precalculus, differential equations, and linear algebra to six students across two weekly sessions. Worked through examples with students and helped them apply the same methods to their coursework. Recorded attendance and progress after each session to identify topics to revisit." }
 ];
@@ -794,7 +839,51 @@ function Navbar() {
   );
 }
 
-function Hero() {
+function MechanismFilm() {
+  const paused = useContext(MotionContext);
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    const portrait = window.matchMedia("(max-width: 740px), (max-aspect-ratio: 11/10)");
+    const connection = navigator.connection;
+    let onScreen = false;
+    function sync() {
+      if (paused || !onScreen || document.hidden || connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType)) {
+        video.pause();
+        return;
+      }
+      const source = portrait.matches ? "images/mechanisms-mobile.mp4" : "images/mechanisms.mp4";
+      if (video.getAttribute("src") !== source) {
+        video.classList.remove("playing");
+        video.src = source;
+      }
+      video.muted = true;
+      video.play().catch(() => { /* The static frame stays visible if autoplay is blocked. */ });
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", sync);
+    portrait.addEventListener("change", sync);
+    connection?.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      portrait.removeEventListener("change", sync);
+      connection?.removeEventListener("change", sync);
+      video.pause();
+    };
+  }, [paused]);
+  return (
+    <video ref={videoRef} muted playsInline loop preload="none"
+      onPlaying={event => event.currentTarget.classList.add("playing")}
+      onError={event => event.currentTarget.classList.remove("playing")} />
+  );
+}
+
+function Hero({ onToggleMotion }) {
   const paused = useContext(MotionContext);
   const phrases = [
     "Mechanical Design",
@@ -866,7 +955,9 @@ function Hero() {
   }, [visible, deleting, phraseIndex, paused]);
   return (
     <section ref={heroRef} id="top" tabIndex={-1} className="hero-section">
-      <div ref={backgroundRef} aria-hidden="true" className="hero-background" />
+      <div ref={backgroundRef} aria-hidden="true" className="hero-background">
+        <MechanismFilm />
+      </div>
       <div aria-hidden="true" className="hero-scrim" />
       <div className="hero-main frame">
         <div ref={contentRef} className="hero-content">
@@ -886,6 +977,10 @@ function Hero() {
       <div className="hero-foot frame">
         <span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" strokeWidth="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>New York, NY</span>
         <i aria-hidden="true"/>
+        <button type="button" className="hero-motion" onClick={onToggleMotion}>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={paused ? "M3 1 15 8 3 15Z" : "M3 2H6V14H3ZM10 2H13V14H10Z"} /></svg>
+          {paused ? "Resume" : "Pause"}<span className="sr-only"> motion</span>
+        </button>
         <a href="#about">About me <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -911,9 +1006,9 @@ function About() {
         <Reveal className="about-copy">
           <SectionIntro index="01" title="About me" />
           <div className="about-body">
-            <p>I earned my B.S. in Mechanical Engineering with a minor in Mathematics from New York Institute of Technology in December 2026.</p>
-            <p>In my biomechanics research, I use nonlinear finite element analysis to study how bone structure and screw geometry affect implant fixation. In the machine shop, I’ve used engineering drawings to mill parts, cut threads on a lathe, and check the fit of an assembly.</p>
-            <p>For my senior design project, I led a four-person team building a wearable obstacle detector. When the pins on our sensor adjustment knob broke, we replaced them with a rim and groove. The revised mechanism held all five angle settings.</p>
+            <p>I’m a mechanical engineer based in New York. I earned a B.S. in Mechanical Engineering with a minor in Mathematics from New York Institute of Technology in December 2026.</p>
+            <p>I like to start with a question I can test. How quickly does a car settle after a bump? Where does a screw transfer load into bone? I’ve used MATLAB and Simulink to study suspension dynamics, modeled the thermal efficiency of a turboprop engine, and analyzed bone–screw contact in Abaqus.</p>
+            <p>In the shop, I’ve machined an aluminum C-clamp from raw stock and built a 3D-printed autonomous vehicle. I also led a four-person team developing a wearable obstacle detector. Testing took us back to CAD more than once. We tightened the fit of the battery holder and redesigned the adjustment dial after two printed pins broke.</p>
           </div>
           <a className="inline-link" href="#experience">Experience &amp; education <span aria-hidden="true">↓</span></a>
         </Reveal>
@@ -934,6 +1029,13 @@ function ProjectDialog({ project, onClose }) {
   const scrollBeforeZoom = useRef(0);
   const touch = useRef(null);
   const [linkState, setLinkState] = useState("Copy link");
+  function showGallery() {
+    const dialog = dialogRef.current;
+    const image = imageButtonRef.current;
+    const header = dialog.querySelector(".project-dialog-header");
+    image.focus({ preventScroll: true });
+    dialog.scrollTop += image.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12;
+  }
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.origin + window.location.pathname + window.location.hash);
@@ -1051,7 +1153,7 @@ function ProjectDialog({ project, onClose }) {
             <button type="button" aria-live="polite" onClick={copyLink}>
               <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m9 15 6-6m-4-2 3-3a5 5 0 0 1 7 7l-3 3m-5 3-3 3a5 5 0 0 1-7-7l3-3"/></svg>{linkState}
             </button>
-            {Array.isArray(project.detail) && <button type="button" onClick={() => imageButtonRef.current.focus()}>Gallery ↓</button>}
+            <button type="button" onClick={showGallery}>Gallery ↓</button>
             {project.poster && <button type="button" onClick={() => dialogRef.current.querySelector(".project-documentation").scrollIntoView({block: "end"})}>Poster ↓</button>}
           </div>
           <div className="project-dialog-description" id="project-dialog-description">{Array.isArray(project.detail) ? project.detail[0] : project.detail}</div>
@@ -1178,7 +1280,7 @@ function Projects() {
                 <h3 className="project-title">{project.title}</h3>
                 <p className="project-summary">{project.description}</p>
                 <ul className="tag-list" aria-label="Key skills">
-                  {project.tags.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}
+                  {project.tags.slice(0, 4).map(tag => <li key={tag}>{tag}</li>)}
                 </ul>
                 <button onClick={() => showProject(project)} type="button" className="project-detail-button" aria-haspopup="dialog" aria-label={`View details: ${project.title}`}>
                   View details <span aria-hidden="true">↗</span>
@@ -1356,7 +1458,7 @@ function Contact() {
       <SectionIntro index="05" title="Get in touch" />
       <div className="contact-layout">
         <div>
-          <p>I’m looking for mechanical engineering roles in design, simulation, thermal systems, manufacturing, and R&amp;D.</p>
+          <p>I’m interested in mechanical design, simulation, thermal systems, manufacturing, and R&amp;D. I’d be glad to discuss a role or walk you through the design decisions behind a project.</p>
           <a className="inline-link" href="resume/Shariful-Alam-Resume.pdf" target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a>
         </div>
         <div className="contact-links">
@@ -1420,7 +1522,7 @@ export function App() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <Hero onToggleMotion={() => setMotionPaused(value => !value)} />
         <About />
         <Projects />
         <Experience />

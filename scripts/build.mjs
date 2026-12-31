@@ -16,7 +16,11 @@ const dist = resolve(root, "dist");
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(resolve(root, "src"), dist, { recursive: true });
-await cp(resolve(root, "public"), dist, { recursive: true });
+// Only the loading diagram belongs in the portfolio, including in the full-size gallery.
+const worksheet = resolve(root, "public/images/countershaft-analysis.png");
+await cp(resolve(root, "public"), dist, { recursive: true, filter: path => path !== worksheet });
+await sharp(worksheet).extract({ left: 224, top: 101, width: 572, height: 434 })
+  .toFile(resolve(dist, "images/countershaft-diagram.png"));
 
 const version = (content) => createHash("sha256").update(content).digest("hex").slice(0, 10);
 // Generate lightweight covers while preserving original images for the galleries.
@@ -26,7 +30,7 @@ await mkdir(resolve(dist, "images/covers"), { recursive: true });
 let originalBytes = 0;
 let coverBytes = 0;
 for (const [index, asset] of coverPaths.entries()) {
-  const input = await readFile(resolve(root, "public", asset));
+  const input = await readFile(resolve(dist, asset));
   originalBytes += input.length;
   const paths = [];
   for (const width of [600, 1200]) {

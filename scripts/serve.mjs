@@ -17,6 +17,7 @@ const mime = {
   ".jpeg": "image/jpeg",
   ".gif": "image/gif",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
   ".svg": "image/svg+xml",
   ".pdf": "application/pdf"
 };
@@ -35,11 +36,23 @@ createServer(async (request, response) => {
   } catch {
     filePath = join(root, "index.html");
   }
-  response.writeHead(200, {
+  const { size } = await stat(filePath);
+  const range = request.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+  const start = range ? Number(range[1]) : 0;
+  const end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  if (range && start > end) {
+    response.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+    return;
+  }
+  response.writeHead(range ? 206 : 200, {
+    "Accept-Ranges": "bytes",
+    "Content-Length": end - start + 1,
+    ...(range && { "Content-Range": `bytes ${start}-${end}/${size}` }),
     "Content-Type": mime[extname(filePath).toLowerCase()] || "application/octet-stream",
     "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
     Pragma: "no-cache",
     Expires: "0"
   });
-  createReadStream(filePath).pipe(response);
+  if (request.method === "HEAD" || !size) return response.end();
+  createReadStream(filePath, { start, end }).pipe(response);
 }).listen(port, "127.0.0.1", () => console.log(`Preview: http://127.0.0.1:${port}`));
